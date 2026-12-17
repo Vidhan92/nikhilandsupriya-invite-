@@ -1,770 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth"><head><script data-bard-client-injected="true">
-  document.addEventListener('input', (event) => {
-    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
-      const clonedDoc = document.cloneNode(true);
-      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
-      injectedScripts.forEach(el => el.remove());
-      window.parent.postMessage({
-        type: 'inlineEdit',
-        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
-      }, '*');
-    }
-  });
-</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
-</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
-function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
-r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
-
- MIT License
-
- Copyright (c) 2017-2023 W.Y.
-
- Permission is hereby granted, free of charge, to any person obtaining a copy
- of this software and associated documentation files (the "Software"), to deal
- in the Software without restriction, including without limitation the rights
- to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- copies of the Software, and to permit persons to whom the Software is
- furnished to do so, subject to the following conditions:
-
- The above copyright notice and this permission notice shall be included in
- all copies or substantial portions of the Software.
-
- THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- SOFTWARE.
-
-*/
-function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
-function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
-function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
-function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
-var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
-function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
-function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
-function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
-function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
-return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
-function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
-function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
-c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
-function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
-function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
-function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
-function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
-function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
-function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
-d.lastIndex;b.push(e[0])}return b}
-function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
-{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
-function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
-function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
-function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
-f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
-function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
-h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
-marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
-function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
-function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
-document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
-})();</script><script data-bard-client-injected="true">
-let realOriginalGetUserMedia = null;
-if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-}
-
-(function() {
-  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
-    try {
-      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
-        get: function() {
-          return undefined; // Or throw an error
-        },
-        configurable: false
-      });
-    } catch (error) {
-      console.error("Error defining prototype getter:", error);
-    }
-  }
-})();
-
-(function() {
-  const pendingMediaResolvers = {};
-  let nextMediaPromiseId = 0;
-
-  function requestMediaPermissions(constraints) {
-    const mediaPromiseId = nextMediaPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingMediaResolvers[mediaPromiseId] = (granted) => {
-        delete pendingMediaResolvers[mediaPromiseId];
-        resolve(granted);
-      };
-    });
-
-    window.parent.postMessage({
-      type: 'requestMediaPermission',
-      constraints: constraints,
-      promiseId: mediaPromiseId,
-    }, '*');
-
-    return promise;
-  }
-
-  let originalGetUserMedia = realOriginalGetUserMedia;
-
-  function interceptGetUserMedia() {
-    if (navigator.mediaDevices) {
-      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
-        value: function(constraints) {
-          return requestMediaPermissions(constraints).then((granted) => {
-            if (granted) {
-              if (originalGetUserMedia) {
-                return originalGetUserMedia(constraints);
-              } else {
-                throw new Error("Original getUserMedia not available.");
-              }
-            } else {
-              throw new DOMException('Permission denied', 'NotAllowedError');
-            }
-          });
-        },
-        writable: false,
-        configurable: false
-      });
-    }
-  }
-
-  interceptGetUserMedia();
-
-  const observer = new MutationObserver(function(mutationsList, observer) {
-    for (const mutation of mutationsList) {
-      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'childList' && mutation.addedNodes) {
-        mutation.addedNodes.forEach(node => {
-          if (node === navigator.mediaDevices) {
-            interceptGetUserMedia();
-          }
-        });
-      }
-    }
-  });
-
-  function interceptSpeechRecognition() {
-    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
-      return;
-    }
-
-    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    const SpeechRecognitionWrapper = function(...args) {
-      const recognizer = new OriginalSpeechRecognition(...args);
-      const originalStart = recognizer.start.bind(recognizer);
-
-      recognizer.start = function() {
-        requestMediaPermissions({ audio: true }).then(granted => {
-          if (granted) {
-            originalStart();
-          } else {
-            const errorEvent = new SpeechRecognitionErrorEvent('error');
-            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
-            recognizer.dispatchEvent(errorEvent);
-          }
-        });
-      };
-
-      return recognizer;
-    };
-
-    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
-    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
-
-    if (window.SpeechRecognition) {
-      window.SpeechRecognition = SpeechRecognitionWrapper;
-    }
-    if (window.webkitSpeechRecognition) {
-      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
-    }
-  }
-
-  interceptSpeechRecognition();
-
-  window.addEventListener('message', function(event) {
-    if (event.data) {
-      if (event.data.type === 'resolveMediaPermission') {
-        const { promiseId, granted } = event.data;
-        if (pendingMediaResolvers[promiseId]) {
-          pendingMediaResolvers[promiseId](granted);
-        }
-      }
-    }
-  });
-
-})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
-function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
-
- Copyright The Closure Library Authors.
- SPDX-License-Identifier: Apache-2.0
-*/
-function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
-let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
-null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
-G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
-16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
-(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
-(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
-url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
-</script><script data-bard-client-injected="true">((function(modelInformation) {
-  const originalFetch = window.fetch;
-  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
-  let googleLlmBaseApiUrls = [
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
-  ];
-  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-    );
-  });
-  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-
-  const pendingFetchResolvers = {};
-  let nextPromiseId = 0;
-
-  function handleStringInput(input, optionsArgument) {
-    const actualUrl = input;
-    const fetchCallArgs = [actualUrl, optionsArgument];
-    const effectiveOptions = optionsArgument || {};
-    const bodyForApiKeyCheck = effectiveOptions.body;
-    const bodyForPostMessage = effectiveOptions.body;
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  function handleRequestInput(input, optionsArgument) {
-    const actualUrl = input.url;
-    const fetchCallArgs = [input, optionsArgument];
-    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (optionsArgument) {
-      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
-      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
-      if ('body' in optionsArgument) {
-        bodyForApiKeyCheck = optionsArgument.body;
-        bodyForPostMessage = optionsArgument.body;
-      } else {
-        bodyForApiKeyCheck = undefined;
-        bodyForPostMessage = input.body;
-      }
-    } else {
-      bodyForApiKeyCheck = undefined;
-      bodyForPostMessage = input.body;
-    }
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  window.fetch = function(input, optionsArgument) {
-    let actualUrl;
-    let fetchCallArgs;
-    let effectiveOptions = {};
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (typeof input === 'string') {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
-    } else if (input instanceof Request) {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
-    } else {
-      return originalFetch.apply(window, [input, optionsArgument]);
-    }
-
-    effectiveOptions.method = effectiveOptions.method || 'GET';
-    if (!effectiveOptions.headers) {
-      effectiveOptions.headers = new Headers();
-    }
-
-
-    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
-      let apiKeyIsNull = true;
-
-      const regex = new RegExp("models/([^:]+)");
-      const modelNameMatch = actualUrl.match(regex);
-      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
-
-
-      try {
-        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
-        const apiKeyParam = urlObject.searchParams.get('key');
-        if (apiKeyParam) {
-          apiKeyIsNull = false;
-        }
-      } catch (e) {
-        // Continue checks even if URL parsing fails
-      }
-
-      if (apiKeyIsNull && effectiveOptions.headers) {
-        const h = new Headers(effectiveOptions.headers);
-        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
-        if (apiKeyHeaderValue) {
-          apiKeyIsNull = false;
-          return originalFetch.apply(window, fetchCallArgs);
-        }
-      }
-
-      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
-        try {
-          const bodyData = JSON.parse(bodyForApiKeyCheck);
-          if (bodyData && bodyData.apiKey) {
-            apiKeyIsNull = false;
-            return originalFetch.apply(window, fetchCallArgs);
-          }
-        } catch (e) {
-          // Ignore JSON parsing errors
-        }
-      }
-
-      if(apiKeyIsNull) {
-        const promiseId = nextPromiseId++;
-        const promise = new Promise((resolve) => {
-          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
-            delete pendingFetchResolvers[promiseId];
-            resolve(resolvedResponse);
-          };
-        });
-
-        let serializedBodyForPostMessage;
-        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
-            serializedBodyForPostMessage = bodyForPostMessage;
-        } else if (bodyForPostMessage instanceof ReadableStream) {
-            serializedBodyForPostMessage = null;
-        } else {
-            try {
-                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
-            } catch (e) {
-                serializedBodyForPostMessage = null;
-            }
-        }
-
-        const messageOptions = {
-            method: effectiveOptions.method,
-            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
-            body: serializedBodyForPostMessage
-        };
-
-        window.parent.postMessage({
-          type: 'requestFetch',
-          url: actualUrl,
-          modelName: modelName,
-          options: messageOptions,
-          promiseId: promiseId,
-        }, '*');
-
-        return promise;
-      }
-      return originalFetch.apply(window, fetchCallArgs);
-    }
-    return originalFetch.apply(window, fetchCallArgs);
-  };
-
-  window.addEventListener('message', function(event) {
-    if (event.data && event.data.type === 'resolveFetch') {
-      const { promiseId, response } = event.data;
-      if (pendingFetchResolvers[promiseId]) {
-        try {
-          const reconstructedResponse = new Response(response.body, {
-            status: response.status,
-            statusText: response.statusText,
-            headers: new Headers(response.headers),
-          });
-          pendingFetchResolvers[promiseId](reconstructedResponse);
-        } catch (error) {
-          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
-        }
-      }
-    }
-  });
-
-}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
-  const OVERLAY_SELECTOR =
-    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
-
-  function isVisibleOverlay(element) {
-    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
-      return false;
-    }
-    if (window.getComputedStyle(element).visibility === 'hidden') {
-      return false;
-    }
-    for (let cur = element; cur; cur = cur.parentElement) {
-      if (window.getComputedStyle(cur).display === 'none') {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function hasOpenOverlay() {
-    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
-    for (let i = 0; i < candidates.length; i++) {
-      if (isVisibleOverlay(candidates[i])) {
-        return true;
-      }
-    }
-    try {
-      if (document.querySelector('[popover]:popover-open')) {
-        return true;
-      }
-    } catch (e) {
-      // Ignore engines that do not support :popover-open.
-    }
-    return false;
-  }
-
-  function isNonEmptySearchInput(target) {
-    return (
-      Boolean(target) &&
-      target.tagName === 'INPUT' &&
-      typeof target.type === 'string' &&
-      target.type.toLowerCase() === 'search' &&
-      typeof target.value === 'string' &&
-      target.value.length > 0
-    );
-  }
-
-  function shouldIgnoreEscape(event) {
-    return (
-      event.key !== 'Escape' ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.isComposing ||
-      event.repeat ||
-      event.keyCode === 229 ||
-      isNonEmptySearchInput(event.target)
-    );
-  }
-
-  let shouldIgnoreCaptureState = false;
-
-  window.addEventListener(
-    'keydown',
-    function(event) {
-      if (event.key === 'Escape') {
-        shouldIgnoreCaptureState =
-          hasOpenOverlay() || isNonEmptySearchInput(event.target);
-      }
-    },
-    {capture: true},
-  );
-
-  window.addEventListener('keydown', function(event) {
-    if (
-      shouldIgnoreEscape(event) ||
-      event.defaultPrevented ||
-      shouldIgnoreCaptureState
-    ) {
-      return;
-    }
-    const wasBlockedOnCapture = shouldIgnoreCaptureState;
-    queueMicrotask(function() {
-      if (event.defaultPrevented || wasBlockedOnCapture) {
-        return;
-      }
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({'type': 'escapeKey'}, '*');
-      }
-    });
-  });
-})();</script><script data-bard-client-injected="true">(function() {
-  function normalizeSlug(str) {
-    try {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^p{L}p{N}s_-]/gu, '')
-        .replace(/s+/g, '-');
-    } catch (e) {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9s_-]/g, '')
-        .replace(/s+/g, '-');
-    }
-  }
-
-  function findTargetElement(hash) {
-    if (!hash || hash === '#') {
-      return null;
-    }
-    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
-    let decodedId = rawId;
-    try {
-      decodedId = decodeURIComponent(rawId);
-    } catch (e) {
-      // Ignore URI malformed errors.
-    }
-
-    // 1. Direct ID match (raw and decoded).
-    let target = document.getElementById(rawId) || document.getElementById(decodedId);
-    if (target) {
-      return target;
-    }
-
-    // 2. Name attribute match (<a name="...">).
-    try {
-      if (typeof CSS !== 'undefined' && CSS.escape) {
-        target =
-          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
-          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
-      } else {
-        const namedElements = document.getElementsByName(rawId);
-        if (namedElements && namedElements.length > 0) {
-          return namedElements[0];
-        }
-      }
-    } catch (e) {
-      // Ignore querySelector syntax errors.
-    }
-    if (target) {
-      return target;
-    }
-
-    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
-    const targetSlug = normalizeSlug(decodedId);
-    if (targetSlug) {
-      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-        if (normalizeSlug(heading.textContent || '') === targetSlug) {
-          return heading;
-        }
-      }
-    }
-
-    return null;
-  }
-
-  document.addEventListener('click', function(event) {
-    const target = event.target;
-    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
-    if (!anchor) {
-      return;
-    }
-
-    const href = anchor.getAttribute('href');
-    if (
-      !href ||
-      href.trim().toLowerCase().startsWith('javascript:') ||
-      anchor.hasAttribute('download')
-    ) {
-      return;
-    }
-
-    // Check if the link is an in-page hash / anchor link.
-    if (href.startsWith('#')) {
-      event.preventDefault();
-      const targetElement = findTargetElement(href);
-      if (targetElement) {
-        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-      }
-      return;
-    }
-
-    // Check if the URL has the same origin/pathname but with a hash.
-    try {
-      const url = new URL(anchor.href, window.location.href);
-      if (
-        url.hash &&
-        url.origin === window.location.origin &&
-        url.pathname === window.location.pathname
-      ) {
-        event.preventDefault();
-        const targetElement = findTargetElement(url.hash);
-        if (targetElement) {
-          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-        }
-        return;
-      }
-    } catch (e) {
-      // Fall through if URL parsing fails.
-    }
-
-    // For all external or full navigation links, prevent iframe-level navigation
-    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
-    // safely in a new tab/window.
-    if (anchor.target !== '_blank') {
-      event.preventDefault();
-      window.open(anchor.href, '_blank', 'noopener,noreferrer');
-    }
-  }, {capture: true});
-})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const originalConsoleLog = console.log;
-  const originalConsoleError = console.error;
-
-    /**
-   * Normalizes an error event or a promise rejection reason into a structured error object.
-   * @param {*} errorEventOrReason The error object or reason.
-   * @return {object} Structured error data { message, name, stack }.
-   */
-  function getErrorObject(errorEventOrReason) {
-    if (errorEventOrReason instanceof Error) {
-      return {
-        message: errorEventOrReason.message,
-        name: errorEventOrReason.name,
-        stack: errorEventOrReason.stack,
-      };
-    }
-    // Fallback for non-Error objects.
-    try {
-      return {
-        message: JSON.stringify(errorEventOrReason),
-        name: 'UnknownErrorType',
-        stack: null,
-      };
-    } catch (e) {
-      return {
-        message: String(errorEventOrReason),
-        name: 'UnknownErrorTypeNonStringifiable',
-        stack: null,
-      };
-    }
-  }
-
-  /**
-   * Converts an array of arguments (from log/error) into a single string.
-   * Handles Error objects specially to include their message and stack.
-   * @param {Array<*>} args - Arguments passed to console methods.
-   * @return {string} A string representation of the arguments.
-   */
-  function stringifyArgs(args) {
-    return args
-      .map((arg) => {
-        if (arg instanceof Error) {
-          const {message, stack} = arg;
-          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
-        }
-        if (typeof arg === 'object' && arg !== null) {
-          try {
-            return JSON.stringify(arg);
-          } catch (error) {
-            return '[Circular Object]';
-          }
-        } else {
-          return String(arg);
-        }
-      })
-      .join(' ');
-  }
-
-  console.log = function(...args) {
-    const logString = stringifyArgs(args);
-    window.parent.postMessage({ type: 'log', message: logString }, '*');
-    originalConsoleLog.apply(console, args);
-  };
-
-  console.error = function(...args) {
-    let errorData;
-    if (args.length > 0 && args[0] instanceof Error) {
-      const err = args[0];
-      // If the first arg is an Error, capture its details.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        ...getErrorObject(err),
-        rawArgsString: stringifyArgs(args.slice(1)),
-        timestamp: new Date().toISOString(),
-      };
-    } else {
-      // If not an Error object, treat all args as a general error message.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        message: stringifyArgs(args),
-        name: 'ConsoleLoggedError',
-        stack: null,
-        timestamp: new Date().toISOString(),
-      };
-    }
-    window.parent.postMessage(errorData, '*');
-    originalConsoleError.apply(console, args);
-  };
-
-  // Listen for global unhandled synchronous errors.
-  window.addEventListener('error', function(event) {
-    const errorDetails = event.error ? getErrorObject(event.error) : {
-      message: event.message,
-      name: 'GlobalError',
-      stack: null,
-      filename: event.filename,
-      lineno: event.lineno,
-      colno: event.colno,
-    };
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'global',
-      ...errorDetails,
-      message: errorDetails.message || event.message,
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-  // Listen for unhandled promise rejections (asynchronous errors).
-  window.addEventListener('unhandledrejection', function(event) {
-    const errorDetails = getErrorObject(event.reason);
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'unhandledrejection',
-      ...errorDetails,
-      message: errorDetails.message || 'Unhandled Promise Rejection',
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-})();</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nikhil &amp; Supriya | 30 &amp; 31 January 2027</title>
 
   <!-- Google Fonts: Cormorant Garamond, Cinzel Decorative, and Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Great+Vibes&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -810,11 +57,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               pink: '#F8DCE0',
               offwhite: '#FAF7F2',
               lavender: '#E6DCF8',
-            }
+            },
           },
           fontFamily: {
             display: ['"Cinzel Decorative"', 'serif'],
-            script: ['"Great Vibes"', 'cursive'],
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
@@ -828,16 +74,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   </script>
 
   <style>
-    /* Subtle ornamental pattern and gold foil shimmer effects */
-    .bg-mandala-pattern {
-      background-image:
-        linear-gradient(to bottom, rgba(36, 5, 11, 0.78), rgba(22, 56, 54, 0.72), rgba(36, 5, 11, 0.92)),
-        radial-gradient(rgba(212, 175, 55, 0.16) 1px, transparent 1px),
-        radial-gradient(rgba(200, 157, 102, 0.1) 1px, #24050B 1px);
-      background-size: cover, 36px 36px, 36px 36px;
-      background-position: center, 0 0, 18px 18px;
-    }
-
+    /* Subtle background gradients & ornamental double borders */
     .bg-orchha-skyline {
       background:
         radial-gradient(circle at 50% 28%, rgba(212, 175, 55, 0.22) 0%, rgba(200, 157, 102, 0.08) 38%, transparent 70%),
@@ -876,7 +113,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       animation: slowSpin 90s linear infinite;
     }
 
-    /* Custom scrollbar */
+    /* Checkered promenade subtle accent strip */
+    .checkered-promenade {
+      background-image:
+        linear-gradient(45deg, rgba(255, 253, 249, 0.18) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 253, 249, 0.18) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 253, 249, 0.18) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 253, 249, 0.18) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
     ::-webkit-scrollbar {
       width: 8px;
     }
@@ -888,21 +135,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       border-radius: 4px;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Plus Jakarta Sans", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.-bottom-2{bottom:-0.5rem}.-left-\[23px\]{left:-23px}.-left-\[31px\]{left:-31px}.bottom-0{bottom:0px}.bottom-8{bottom:2rem}.left-8{left:2rem}.right-8{right:2rem}.top-0{top:0px}.top-1\.5{top:0.375rem}.top-24{top:6rem}.top-5{top:1.25rem}.z-10{z-index:10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.-ml-2{margin-left:-0.5rem}.mb-1\.5{margin-bottom:0.375rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mt-9{margin-top:2.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[4\/4\]{aspect-ratio:4/4}.h-11{height:2.75rem}.h-12{height:3rem}.h-16{height:4rem}.h-24{height:6rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-52{height:13rem}.h-\[1px\]{height:1px}.h-\[680px\]{height:680px}.h-auto{height:auto}.h-full{height:100%}.max-h-48{max-height:12rem}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-24{width:6rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-52{width:13rem}.w-\[680px\]{width:680px}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.appearance-none{-webkit-appearance:none;appearance:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-7{gap:1.75rem}.gap-8{gap:2rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.scroll-smooth{scroll-behavior:smooth}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-bl-3xl{border-bottom-left-radius:1.5rem}.rounded-br-3xl{border-bottom-right-radius:1.5rem}.rounded-tl-3xl{border-top-left-radius:1.5rem}.rounded-tr-3xl{border-top-right-radius:1.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l-2{border-left-width:2px}.border-r-2{border-right-width:2px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-gold-400{--tw-border-opacity:1;border-color:rgb(212 175 55 / var(--tw-border-opacity, 1))}.border-gold-400\/20{border-color:rgb(212 175 55 / 0.2)}.border-gold-400\/25{border-color:rgb(212 175 55 / 0.25)}.border-gold-400\/30{border-color:rgb(212 175 55 / 0.3)}.border-gold-400\/35{border-color:rgb(212 175 55 / 0.35)}.border-gold-400\/40{border-color:rgb(212 175 55 / 0.4)}.border-gold-400\/45{border-color:rgb(212 175 55 / 0.45)}.border-gold-400\/50{border-color:rgb(212 175 55 / 0.5)}.border-gold-400\/55{border-color:rgb(212 175 55 / 0.55)}.border-gold-400\/60{border-color:rgb(212 175 55 / 0.6)}.border-gold-400\/65{border-color:rgb(212 175 55 / 0.65)}.border-gold-400\/70{border-color:rgb(212 175 55 / 0.7)}.border-maroon-700\/40{border-color:rgb(110 20 37 / 0.4)}.border-maroon-900{--tw-border-opacity:1;border-color:rgb(59 9 18 / var(--tw-border-opacity, 1))}.border-maroon-900\/10{border-color:rgb(59 9 18 / 0.1)}.bg-gold-100{--tw-bg-opacity:1;background-color:rgb(250 240 209 / var(--tw-bg-opacity, 1))}.bg-gold-300{--tw-bg-opacity:1;background-color:rgb(229 193 104 / var(--tw-bg-opacity, 1))}.bg-gold-400{--tw-bg-opacity:1;background-color:rgb(212 175 55 / var(--tw-bg-opacity, 1))}.bg-gold-400\/15{background-color:rgb(212 175 55 / 0.15)}.bg-gold-400\/20{background-color:rgb(212 175 55 / 0.2)}.bg-gold-500{--tw-bg-opacity:1;background-color:rgb(184 142 35 / var(--tw-bg-opacity, 1))}.bg-ivory-100{--tw-bg-opacity:1;background-color:rgb(253 248 238 / var(--tw-bg-opacity, 1))}.bg-ivory-50{--tw-bg-opacity:1;background-color:rgb(255 253 249 / var(--tw-bg-opacity, 1))}.bg-maroon-800{--tw-bg-opacity:1;background-color:rgb(84 14 27 / var(--tw-bg-opacity, 1))}.bg-maroon-900{--tw-bg-opacity:1;background-color:rgb(59 9 18 / var(--tw-bg-opacity, 1))}.bg-maroon-900\/10{background-color:rgb(59 9 18 / 0.1)}.bg-maroon-900\/65{background-color:rgb(59 9 18 / 0.65)}.bg-maroon-900\/70{background-color:rgb(59 9 18 / 0.7)}.bg-maroon-900\/75{background-color:rgb(59 9 18 / 0.75)}.bg-maroon-900\/80{background-color:rgb(59 9 18 / 0.8)}.bg-maroon-950{--tw-bg-opacity:1;background-color:rgb(36 5 11 / var(--tw-bg-opacity, 1))}.bg-maroon-950\/80{background-color:rgb(36 5 11 / 0.8)}.bg-maroon-950\/90{background-color:rgb(36 5 11 / 0.9)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.from-gold-300{--tw-gradient-from:#E5C168 var(--tw-gradient-from-position);--tw-gradient-to:rgb(229 193 104 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-gold-400{--tw-gradient-from:#D4AF37 var(--tw-gradient-from-position);--tw-gradient-to:rgb(212 175 55 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-maroon-900{--tw-gradient-from:#3B0912 var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 9 18 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-maroon-950{--tw-gradient-from:#24050B var(--tw-gradient-from-position);--tw-gradient-to:rgb(36 5 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-maroon-950\/90{--tw-gradient-from:rgb(36 5 11 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(36 5 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-pastel-lavender\/70{--tw-gradient-from:rgb(230 220 248 / 0.7) var(--tw-gradient-from-position);--tw-gradient-to:rgb(230 220 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-gold-400{--tw-gradient-to:rgb(212 175 55 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #D4AF37 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-maroon-800{--tw-gradient-to:rgb(84 14 27 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #540E1B var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-maroon-900{--tw-gradient-to:rgb(59 9 18 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #3B0912 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-maroon-950\/55{--tw-gradient-to:rgb(36 5 11 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(36 5 11 / 0.55) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-pastel-offwhite{--tw-gradient-to:rgb(250 247 242 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #FAF7F2 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-river-950{--tw-gradient-to:rgb(14 36 36 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0E2424 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-gold-400{--tw-gradient-to:#D4AF37 var(--tw-gradient-to-position)}.to-gold-500{--tw-gradient-to:#B88E23 var(--tw-gradient-to-position)}.to-maroon-950{--tw-gradient-to:#24050B var(--tw-gradient-to-position)}.to-pastel-pink\/70{--tw-gradient-to:rgb(248 220 224 / 0.7) var(--tw-gradient-to-position)}.to-river-950{--tw-gradient-to:#0E2424 var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-2\.5{padding:0.625rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-12{padding-bottom:3rem}.pb-16{padding-bottom:4rem}.pb-5{padding-bottom:1.25rem}.pl-1{padding-left:0.25rem}.pl-6{padding-left:1.5rem}.pr-1{padding-right:0.25rem}.pt-16{padding-top:4rem}.pt-2{padding-top:0.5rem}.pt-24{padding-top:6rem}.pt-3{padding-top:0.75rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.font-display{font-family:"Cinzel Decorative", serif}.font-sans{font-family:"Plus Jakarta Sans", sans-serif}.font-serif{font-family:"Cormorant Garamond", Georgia, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-\[0\.28em\]{letter-spacing:0.28em}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-\[0\.35em\]{letter-spacing:0.35em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-gold-200{--tw-text-opacity:1;color:rgb(242 220 155 / var(--tw-text-opacity, 1))}.text-gold-300{--tw-text-opacity:1;color:rgb(229 193 104 / var(--tw-text-opacity, 1))}.text-gold-300\/85{color:rgb(229 193 104 / 0.85)}.text-gold-300\/90{color:rgb(229 193 104 / 0.9)}.text-gold-400{--tw-text-opacity:1;color:rgb(212 175 55 / var(--tw-text-opacity, 1))}.text-gold-600{--tw-text-opacity:1;color:rgb(148 110 20 / var(--tw-text-opacity, 1))}.text-ivory-100{--tw-text-opacity:1;color:rgb(253 248 238 / var(--tw-text-opacity, 1))}.text-ivory-200{--tw-text-opacity:1;color:rgb(246 236 218 / var(--tw-text-opacity, 1))}.text-ivory-200\/85{color:rgb(246 236 218 / 0.85)}.text-ivory-200\/90{color:rgb(246 236 218 / 0.9)}.text-ivory-300{--tw-text-opacity:1;color:rgb(235 222 197 / var(--tw-text-opacity, 1))}.text-ivory-300\/80{color:rgb(235 222 197 / 0.8)}.text-ivory-50{--tw-text-opacity:1;color:rgb(255 253 249 / var(--tw-text-opacity, 1))}.text-maroon-600{--tw-text-opacity:1;color:rgb(140 29 50 / var(--tw-text-opacity, 1))}.text-maroon-700{--tw-text-opacity:1;color:rgb(110 20 37 / var(--tw-text-opacity, 1))}.text-maroon-800{--tw-text-opacity:1;color:rgb(84 14 27 / var(--tw-text-opacity, 1))}.text-maroon-800\/85{color:rgb(84 14 27 / 0.85)}.text-maroon-800\/90{color:rgb(84 14 27 / 0.9)}.text-maroon-900{--tw-text-opacity:1;color:rgb(59 9 18 / var(--tw-text-opacity, 1))}.text-maroon-950{--tw-text-opacity:1;color:rgb(36 5 11 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-maroon-900\/40::placeholder{color:rgb(59 9 18 / 0.4)}.opacity-15{opacity:0.15}.opacity-25{opacity:0.25}.opacity-35{opacity:0.35}.opacity-90{opacity:0.9}.shadow-auspicious{--tw-shadow:0 20px 50px -12px rgba(59, 9, 18, 0.16);--tw-shadow-colored:0 20px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-gold{--tw-shadow:0 10px 30px -5px rgba(212, 175, 55, 0.28);--tw-shadow-colored:0 10px 30px -5px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-4{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-gold-200{--tw-ring-opacity:1;--tw-ring-color:rgb(242 220 155 / var(--tw-ring-opacity, 1))}.ring-maroon-800{--tw-ring-opacity:1;--tw-ring-color:rgb(84 14 27 / var(--tw-ring-opacity, 1))}.ring-pastel-lavender{--tw-ring-opacity:1;--tw-ring-color:rgb(230 220 248 / var(--tw-ring-opacity, 1))}.drop-shadow-\[0_0_18px_rgba\(212\2c 175\2c 55\2c 0\.3\)\]{--tw-drop-shadow:drop-shadow(0 0 18px rgba(212,175,55,0.3));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_25px_rgba\(212\2c 175\2c 55\2c 0\.35\)\]{--tw-drop-shadow:drop-shadow(0 0 25px rgba(212,175,55,0.35));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.selection\:bg-gold-300 *::selection{--tw-bg-opacity:1;background-color:rgb(229 193 104 / var(--tw-bg-opacity, 1))}.selection\:text-maroon-950 *::selection{--tw-text-opacity:1;color:rgb(36 5 11 / var(--tw-text-opacity, 1))}.selection\:bg-gold-300::selection{--tw-bg-opacity:1;background-color:rgb(229 193 104 / var(--tw-bg-opacity, 1))}.selection\:text-maroon-950::selection{--tw-text-opacity:1;color:rgb(36 5 11 / var(--tw-text-opacity, 1))}.hover\:scale-\[1\.02\]:hover{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-gold-300:hover{--tw-border-opacity:1;border-color:rgb(229 193 104 / var(--tw-border-opacity, 1))}.hover\:bg-gold-100:hover{--tw-bg-opacity:1;background-color:rgb(250 240 209 / var(--tw-bg-opacity, 1))}.hover\:bg-gold-400:hover{--tw-bg-opacity:1;background-color:rgb(212 175 55 / var(--tw-bg-opacity, 1))}.hover\:bg-gold-400\/10:hover{background-color:rgb(212 175 55 / 0.1)}.hover\:bg-gold-400\/15:hover{background-color:rgb(212 175 55 / 0.15)}.hover\:bg-maroon-900:hover{--tw-bg-opacity:1;background-color:rgb(59 9 18 / var(--tw-bg-opacity, 1))}.hover\:from-gold-300:hover{--tw-gradient-from:#E5C168 var(--tw-gradient-from-position);--tw-gradient-to:rgb(229 193 104 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-maroon-800:hover{--tw-gradient-from:#540E1B var(--tw-gradient-from-position);--tw-gradient-to:rgb(84 14 27 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-gold-400:hover{--tw-gradient-to:#D4AF37 var(--tw-gradient-to-position)}.hover\:to-maroon-900:hover{--tw-gradient-to:#3B0912 var(--tw-gradient-to-position)}.hover\:text-gold-200:hover{--tw-text-opacity:1;color:rgb(242 220 155 / var(--tw-text-opacity, 1))}.hover\:text-gold-300:hover{--tw-text-opacity:1;color:rgb(229 193 104 / var(--tw-text-opacity, 1))}.hover\:text-gold-600:hover{--tw-text-opacity:1;color:rgb(148 110 20 / var(--tw-text-opacity, 1))}.hover\:text-maroon-950:hover{--tw-text-opacity:1;color:rgb(36 5 11 / var(--tw-text-opacity, 1))}.hover\:opacity-100:hover{opacity:1}.hover\:shadow-gold:hover{--tw-shadow:0 10px 30px -5px rgba(212, 175, 55, 0.28);--tw-shadow-colored:0 10px 30px -5px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-gold-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(212 175 55 / var(--tw-ring-opacity, 1))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-gold-300{--tw-bg-opacity:1;background-color:rgb(229 193 104 / var(--tw-bg-opacity, 1))}.peer:checked ~ .peer-checked\:border-maroon-900{--tw-border-opacity:1;border-color:rgb(59 9 18 / var(--tw-border-opacity, 1))}.peer:checked ~ .peer-checked\:bg-maroon-900{--tw-bg-opacity:1;background-color:rgb(59 9 18 / var(--tw-bg-opacity, 1))}.peer:checked ~ .peer-checked\:text-gold-200{--tw-text-opacity:1;color:rgb(242 220 155 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:h-20{height:5rem}.sm\:h-48{height:12rem}.sm\:h-64{height:16rem}.sm\:h-\[920px\]{height:920px}.sm\:w-28{width:7rem}.sm\:w-64{width:16rem}.sm\:w-\[920px\]{width:920px}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-4{gap:1rem}.sm\:gap-5{gap:1.25rem}.sm\:p-10{padding:2.5rem}.sm\:p-5{padding:1.25rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-24{padding-top:6rem;padding-bottom:6rem}.sm\:py-28{padding-top:7rem;padding-bottom:7rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:p-8{padding:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-7xl{font-size:4.5rem;line-height:1}}@media (min-width: 1024px){.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:mx-0{margin-left:0px;margin-right:0px}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:justify-start{justify-content:flex-start}.lg\:gap-10{gap:2.5rem}.lg\:p-12{padding:3rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-left{text-align:left}}</style></head>
+</head>
 <body class="bg-ivory-100 text-maroon-950 font-sans antialiased selection:bg-gold-300 selection:text-maroon-950 overflow-x-hidden">
 
   <!-- Sticky Navigation Bar -->
   <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-maroon-950/90 backdrop-blur-md border-b border-gold-400/25">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
-        <!-- Brand Monogram -->
+        <!-- Brand Monogram (Loaded directly from Transparent logo.png in GitHub repo root) -->
         <a href="#hero" class="flex items-center gap-3 group">
-          <div class="w-11 h-11 flex items-center justify-center bg-transparent transition overflow-hidden">
-            <img src="image_54382e.jpg" alt="N&amp;S Official Logo" class="official-logo-img w-full h-full object-contain">
-          </div>
+          <img
+            src="Transparent%20logo.png"
+            alt="Nikhil & Supriya Monogram"
+            class="h-10 sm:h-11 w-auto object-contain"
+          />
           <div class="hidden sm:block">
             <p class="font-serif text-lg font-semibold tracking-wide text-ivory-50 leading-none">Nikhil &amp; Supriya</p>
-            <p class="text-[11px] uppercase tracking-[0.22em] text-gold-300 mt-1">30 • 31 Jan 2027</p>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-gold-300 mt-1">30 &bull; 31 Jan 2027</p>
           </div>
         </a>
 
@@ -923,7 +172,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </a>
           <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2.5 rounded-xl border border-gold-400/40 text-gold-300 hover:bg-maroon-900 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
         </div>
@@ -941,60 +190,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
   <!-- 1. HERO SECTION -->
   <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 bg-orchha-skyline text-ivory-50 overflow-hidden">
-    <!-- Orchha Riverfront & Heritage Chhatri Architectural Backdrop SVG -->
-    <div class="pointer-events-none absolute inset-x-0 bottom-0 opacity-25">
-      <svg viewBox="0 0 1440 340" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="sandstoneSil" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#E5C168" stop-opacity="0.65"></stop>
-            <stop offset="65%" stop-color="#9A6B38" stop-opacity="0.45"></stop>
-            <stop offset="100%" stop-color="#163836" stop-opacity="0.9"></stop>
-          </linearGradient>
-          <linearGradient id="riverShimmer" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#163836" stop-opacity="0.2"></stop>
-            <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.35"></stop>
-            <stop offset="100%" stop-color="#163836" stop-opacity="0.2"></stop>
-          </linearGradient>
-        </defs>
-        <!-- Distant Bundela Hills & Foliage -->
-        <path d="M0 245 Q220 195 450 230 T920 220 T1440 240 L1440 340 L0 340 Z" fill="#163836" fill-opacity="0.55"></path>
-        <!-- Left Orchha Chhatri Dome Silhouette -->
-        <g fill="url(#sandstoneSil)">
-          <path d="M180 120 L185 95 L190 120 Z"></path>
-          <path d="M150 155 C150 132 172 120 185 120 C198 120 220 132 220 155 Z"></path>
-          <rect x="142" y="155" width="86" height="8" rx="2"></rect>
-          <rect x="152" y="163" width="6" height="52"></rect>
-          <rect x="172" y="163" width="6" height="52"></rect>
-          <rect x="192" y="163" width="6" height="52"></rect>
-          <rect x="212" y="163" width="6" height="52"></rect>
-          <rect x="132" y="215" width="106" height="35" rx="3"></rect>
-        </g>
-        <!-- Right Orchha Palace Jharokha & Spires -->
-        <g fill="url(#sandstoneSil)">
-          <path d="M1230 105 L1235 78 L1240 105 Z"></path>
-          <path d="M1195 145 C1195 118 1220 105 1235 105 C1250 105 1275 118 1275 145 Z"></path>
-          <rect x="1185" y="145" width="100" height="8" rx="2"></rect>
-          <rect x="1198" y="153" width="7" height="58"></rect>
-          <rect x="1220" y="153" width="7" height="58"></rect>
-          <rect x="1243" y="153" width="7" height="58"></rect>
-          <rect x="1265" y="153" width="7" height="58"></rect>
-          <rect x="1170" y="211" width="130" height="39" rx="3"></rect>
-        </g>
-        <!-- Sataar & Betwa River Reflections -->
-        <rect x="0" y="250" width="1440" height="90" fill="#0E2424" fill-opacity="0.7"></rect>
-        <path d="M120 272 H340 M540 284 H890 M1060 270 H1340 M260 302 H620 M820 312 H1180" stroke="url(#riverShimmer)" stroke-width="2" stroke-linecap="round"></path>
-      </svg>
-    </div>
-
-    <!-- Rotating Ambient Mandala SVG Watermark -->
+    <!-- Subtle Rotating Mandala Watermark -->
     <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-15">
-      <svg class="w-[680px] h-[680px] sm:w-[920px] sm:h-[920px] animate-mandala-slow text-gold-400" viewBox="0 0 400 400" fill="none">
-        <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 4"></circle>
-        <circle cx="200" cy="200" r="165" stroke="currentColor" stroke-width="1"></circle>
-        <circle cx="200" cy="200" r="135" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 6"></circle>
-        <polygon points="200,15 245,155 385,200 245,245 200,385 155,245 15,200 155,155" stroke="currentColor" stroke-width="0.8"></polygon>
-        <polygon points="200,15 245,155 385,200 245,245 200,385 155,245 15,200 155,155" stroke="currentColor" stroke-width="0.8" transform="rotate(45 200 200)"></polygon>
-        <circle cx="200" cy="200" r="95" stroke="currentColor" stroke-width="1"></circle>
+      <svg class="w-[640px] h-[640px] sm:w-[880px] sm:h-[880px] animate-mandala-slow text-gold-400" viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="190" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 4" />
+        <circle cx="200" cy="200" r="165" stroke="currentColor" stroke-width="1" />
+        <circle cx="200" cy="200" r="135" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 6" />
+        <polygon points="200,15 245,155 385,200 245,245 200,385 155,245 15,200 155,155" stroke="currentColor" stroke-width="0.8" />
+        <polygon points="200,15 245,155 385,200 245,245 200,385 155,245 15,200 155,155" stroke="currentColor" stroke-width="0.8" transform="rotate(45 200 200)" />
+        <circle cx="200" cy="200" r="95" stroke="currentColor" stroke-width="1" />
       </svg>
     </div>
 
@@ -1004,23 +208,20 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <div class="hidden sm:block pointer-events-none absolute bottom-8 left-8 w-24 h-24 border-b-2 border-l-2 border-gold-400/50 rounded-bl-3xl"></div>
     <div class="hidden sm:block pointer-events-none absolute bottom-8 right-8 w-24 h-24 border-b-2 border-r-2 border-gold-400/50 rounded-br-3xl"></div>
 
-    <!-- Main Hero Content Card -->
+    <!-- Main Hero Content -->
     <div class="relative z-10 max-w-3xl w-full text-center mx-auto">
       <!-- Sacred Invocation -->
       <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-gold-300/90 mb-5">
-        ॐ Shri Mahaveeray Namah
+        &#x0950; Shri Mahaveeray Namah
       </p>
 
-      <!-- Official N & S Crest Logo (Directly using your provided image_54382e.jpg) -->
-      <div class="mx-auto w-52 h-52 sm:w-64 sm:h-64 mb-6 flex items-center justify-center relative group">
-        <div class="w-full h-full bg-transparent overflow-hidden flex items-center justify-center">
-          <img id="official-crest-img" src="image_54382e.jpg" alt="Nikhil &amp; Supriya Official Logo" class="official-logo-img w-full h-full object-contain drop-shadow-[0_0_25px_rgba(212,175,55,0.35)]">
-        </div>
-        <!-- Quick Logo File Picker for Live Preview Testing -->
-        <label for="logo-file-picker" title="Select image_54382e.jpg from your device to preview it live" class="cursor-pointer absolute -bottom-2 px-3 py-1 rounded-full bg-maroon-950/90 border border-gold-400/70 text-[11px] text-gold-200 hover:bg-gold-400 hover:text-maroon-950 transition shadow-md opacity-90 hover:opacity-100">
-          Preview Logo File
-          <input id="logo-file-picker" type="file" accept="image/*" class="hidden">
-        </label>
+      <!-- Official Monogram Logo (Directly from Transparent logo.png in GitHub repo root) -->
+      <div class="mb-6">
+        <img
+          src="Transparent%20logo.png"
+          alt="Nikhil & Supriya Monogram"
+          class="h-24 md:h-28 w-auto mx-auto object-contain"
+        />
       </div>
 
       <!-- Couple Names -->
@@ -1031,11 +232,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       <!-- Ornamental Divider -->
       <div class="flex items-center justify-center gap-4 my-5">
         <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-r from-transparent to-gold-400"></span>
-        <span class="text-gold-400 text-lg">✦</span>
+        <span class="text-gold-400 text-lg">&#10022;</span>
         <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-gold-400"></span>
       </div>
 
-      <!-- Invitation Copy -->
+      <!-- Warm, Auspicious Invitation Copy -->
       <p class="font-serif italic text-xl sm:text-2xl md:text-3xl text-ivory-200 max-w-xl mx-auto leading-relaxed">
         With the blessings of elders and the Almighty, we joyfully invite you to grace our auspicious union
       </p>
@@ -1045,7 +246,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wider text-gold-200">
           30 &amp; 31 January 2027
         </span>
-        <span class="hidden sm:inline text-gold-400">•</span>
+        <span class="hidden sm:inline text-gold-400">&bull;</span>
         <span class="text-xs sm:text-sm uppercase tracking-[0.2em] text-ivory-200">
           Orchha River Stone Resort, Orchha
         </span>
@@ -1056,19 +257,19 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <p class="text-[11px] uppercase tracking-[0.28em] text-gold-300/85 mb-3">Counting Down to the Auspicious Celebrations</p>
         <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4">
           <div class="rounded-2xl bg-maroon-900/80 border border-gold-400/35 py-3.5 px-2 backdrop-blur-sm">
-            <span id="cd-days" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-300">43</span>
+            <span id="cd-days" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-300">00</span>
             <span class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory-300 mt-1 block">Days</span>
           </div>
           <div class="rounded-2xl bg-maroon-900/80 border border-gold-400/35 py-3.5 px-2 backdrop-blur-sm">
-            <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-300">10</span>
+            <span id="cd-hours" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-300">00</span>
             <span class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory-300 mt-1 block">Hours</span>
           </div>
           <div class="rounded-2xl bg-maroon-900/80 border border-gold-400/35 py-3.5 px-2 backdrop-blur-sm">
-            <span id="cd-minutes" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-300">32</span>
+            <span id="cd-minutes" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-300">00</span>
             <span class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory-300 mt-1 block">Minutes</span>
           </div>
           <div class="rounded-2xl bg-maroon-900/80 border border-gold-400/35 py-3.5 px-2 backdrop-blur-sm">
-            <span id="cd-seconds" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-300">31</span>
+            <span id="cd-seconds" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-300">00</span>
             <span class="text-[10px] sm:text-xs uppercase tracking-widest text-ivory-300 mt-1 block">Seconds</span>
           </div>
         </div>
@@ -1086,266 +287,43 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
   </section>
 
-  <!-- 1.5 BRIDE & GROOM ANIME PORTRAIT & BLESSINGS SECTION -->
+  <!-- 2. COUPLE SECTION (Clean Centered Write-Up Card Only) -->
   <section id="couple" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-ivory-texture border-b border-gold-400/30 relative overflow-hidden">
-    <div class="max-w-5xl mx-auto">
-      <div class="rounded-3xl bg-ivory-50 border border-gold-400/65 shadow-auspicious p-6 sm:p-10 lg:p-12 gold-border-double">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          
-          <!-- Anime Illustration Frame (Left / Top) -->
-          <div class="lg:col-span-6 flex flex-col items-center">
-            <div class="relative w-full max-w-md aspect-[4/4] rounded-3xl overflow-hidden border-2 border-gold-400/70 bg-gradient-to-b from-maroon-950 via-maroon-900 to-river-950 shadow-gold flex items-center justify-center">
-              
-              <!-- Custom Uploaded Anime Image (shown if user selects their local file or places couple_anime.png) -->
-              <img id="couple-anime-img" src="couple_anime.png" alt="Nikhil &amp; Supriya Anime Portrait" class="hidden w-full h-full object-cover z-10" onload="this.classList.remove('hidden'); document.getElementById('couple-anime-svg').classList.add('hidden');" onerror="this.classList.add('hidden'); document.getElementById('couple-anime-svg').classList.remove('hidden');">
+    <div class="max-w-3xl mx-auto">
+      <div class="rounded-3xl bg-ivory-50 border border-gold-400/65 shadow-auspicious p-8 sm:p-12 gold-border-double text-center space-y-5">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-maroon-900 text-gold-200 text-xs font-semibold uppercase tracking-[0.22em]">
+          Two Souls, One Sacred Path
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl text-maroon-950 font-bold leading-snug">
+          Nikhil &amp; Supriya
+        </h2>
+        <div class="flex items-center justify-center gap-3">
+          <span class="h-[1px] w-14 bg-gold-500"></span>
+          <span class="text-gold-600">&#10022;</span>
+          <span class="h-[1px] w-14 bg-gold-500"></span>
+        </div>
+        <p class="font-serif italic text-xl sm:text-2xl text-maroon-900 leading-relaxed max-w-2xl mx-auto">
+          &ldquo;Guided by the wisdom of our parents, the warmth of our elders, and divine grace, we step forward hand in hand into a lifetime of devotion, laughter, and shared dreams.&rdquo;
+        </p>
+        <p class="text-sm sm:text-base text-maroon-800/90 leading-relaxed max-w-xl mx-auto">
+          As we exchange garlands in Orchha, your presence and heartfelt blessings will be the greatest gift of all.
+        </p>
 
-              <!-- Bespoke Anime-Style Indian Bride & Groom Illustration SVG -->
-              <svg id="couple-anime-svg" viewBox="0 0 500 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <radialGradient id="animeHalo" cx="50%" cy="42%" r="48%">
-                    <stop offset="0%" stop-color="#FFF2C6" stop-opacity="0.55"></stop>
-                    <stop offset="55%" stop-color="#D4AF37" stop-opacity="0.2"></stop>
-                    <stop offset="100%" stop-color="#24050B" stop-opacity="0"></stop>
-                  </radialGradient>
-                  <linearGradient id="sherwaniGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#FFFDF9"></stop>
-                    <stop offset="100%" stop-color="#EAD8BE"></stop>
-                  </linearGradient>
-                  <linearGradient id="lehengaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#9E1B32"></stop>
-                    <stop offset="60%" stop-color="#6E1425"></stop>
-                    <stop offset="100%" stop-color="#4A0A17"></stop>
-                  </linearGradient>
-                  <linearGradient id="skinTone" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#FAD4B8"></stop>
-                    <stop offset="100%" stop-color="#EBB490"></stop>
-                  </linearGradient>
-                  <linearGradient id="marigoldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#F7B733"></stop>
-                    <stop offset="100%" stop-color="#FC4A1A"></stop>
-                  </linearGradient>
-                </defs>
-
-                <!-- Warm Twilight Arch & Glowing Halo Background -->
-                <rect width="500" height="500" fill="#28070E"></rect>
-                <path d="M55 470 V190 C55 85 445 85 445 190 V470 Z" fill="#3B0912" stroke="#D4AF37" stroke-width="2.5"></path>
-                <circle cx="250" cy="220" r="195" fill="url(#animeHalo)"></circle>
-
-                <!-- Hanging Marigold & Jasmine Toran Garlands -->
-                <g opacity="0.95">
-                  <path d="M75 135 Q160 185 250 130 Q340 185 425 135" stroke="#F2DC9B" stroke-width="3" fill="none"></path>
-                  <circle cx="115" cy="153" r="8" fill="url(#marigoldGrad)"></circle>
-                  <circle cx="160" cy="162" r="9" fill="#F2DC9B"></circle>
-                  <circle cx="205" cy="152" r="8" fill="url(#marigoldGrad)"></circle>
-                  <circle cx="295" cy="152" r="8" fill="url(#marigoldGrad)"></circle>
-                  <circle cx="340" cy="162" r="9" fill="#F2DC9B"></circle>
-                  <circle cx="385" cy="153" r="8" fill="url(#marigoldGrad)"></circle>
-                </g>
-
-                <!-- Floating Auspicious Flower Petals & Sparkles -->
-                <g fill="#F8BBD0" opacity="0.85">
-                  <ellipse cx="105" cy="225" rx="6" ry="3" transform="rotate(-25 105 225)"></ellipse>
-                  <ellipse cx="395" cy="215" rx="6" ry="3" transform="rotate(30 395 215)"></ellipse>
-                  <ellipse cx="250" cy="115" rx="5" ry="2.5" transform="rotate(15 250 115)"></ellipse>
-                  <ellipse cx="135" cy="310" rx="5" ry="2.5" transform="rotate(-40 135 310)"></ellipse>
-                  <ellipse cx="370" cy="300" rx="5" ry="2.5" transform="rotate(20 370 300)"></ellipse>
-                </g>
-                <g fill="#FFF2C6">
-                  <circle cx="120" cy="190" r="2.2"></circle>
-                  <circle cx="380" cy="185" r="2.5"></circle>
-                  <circle cx="250" cy="150" r="2"></circle>
-                  <circle cx="95" cy="275" r="1.8"></circle>
-                  <circle cx="408" cy="265" r="2"></circle>
-                </g>
-
-                <!-- ================= GROOM (NIKHIL - LEFT) ================= -->
-                <g id="anime-groom">
-                  <!-- Sherwani Torso & Shoulders -->
-                  <path d="M98 470 C102 365 130 330 185 330 C235 330 258 365 262 470 Z" fill="url(#sherwaniGrad)" stroke="#D4AF37" stroke-width="2"></path>
-                  <!-- Maroon & Gold Velvet Stole (Dupatta) -->
-                  <path d="M128 338 L158 470 H134 L112 355 Z" fill="#7A1527" stroke="#D4AF37" stroke-width="1.5"></path>
-                  <path d="M225 338 L205 470 H226 L242 355 Z" fill="#7A1527" stroke="#D4AF37" stroke-width="1.5"></path>
-                  <!-- Sherwani Mandarin Collar & Gold Buttons -->
-                  <path d="M162 325 L185 344 L208 325 L202 312 H168 Z" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.8"></path>
-                  <line x1="185" y1="344" x2="185" y2="468" stroke="#D4AF37" stroke-width="1.5"></line>
-                  <circle cx="185" cy="364" r="3" fill="#D4AF37"></circle>
-                  <circle cx="185" cy="386" r="3" fill="#D4AF37"></circle>
-                  <circle cx="185" cy="408" r="3" fill="#D4AF37"></circle>
-                  <!-- Emerald & Pearl Mala Necklace -->
-                  <path d="M156 334 Q185 392 214 334" stroke="#F6ECDA" stroke-width="3.5" fill="none"></path>
-                  <circle cx="185" cy="363" r="4.5" fill="#1E6B52" stroke="#D4AF37" stroke-width="1.2"></circle>
-
-                  <!-- Neck -->
-                  <rect x="172" y="294" width="26" height="30" rx="10" fill="url(#skinTone)"></rect>
-
-                  <!-- Anime Face (Groom) -->
-                  <path d="M144 235 C144 195 226 195 226 235 C226 276 206 302 185 302 C164 302 144 276 144 235 Z" fill="url(#skinTone)"></path>
-                  <!-- Ears -->
-                  <ellipse cx="142" cy="248" rx="6" ry="11" fill="#EBB490"></ellipse>
-                  <ellipse cx="228" cy="248" rx="6" ry="11" fill="#EBB490"></ellipse>
-
-                  <!-- Groom Hair (Styled Side-Swept Anime Hair) -->
-                  <path d="M139 235 C136 188 168 175 192 178 C218 180 234 198 231 236 C225 216 214 206 202 214 C192 203 175 204 164 216 C154 206 144 218 139 235 Z" fill="#1E1618"></path>
-
-                  <!-- Royal Ivory & Gold Safa (Turban) with Kalgi Brooch -->
-                  <path d="M137 212 C137 166 233 166 233 212 C215 202 155 202 137 212 Z" fill="#FAF0D1" stroke="#D4AF37" stroke-width="2"></path>
-                  <path d="M144 196 Q185 178 226 196" stroke="#D4AF37" stroke-width="2.5" fill="none"></path>
-                  <path d="M152 184 Q185 168 218 184" stroke="#8C1D32" stroke-width="2" fill="none"></path>
-                  <!-- Golden Kalgi Feather Ornament -->
-                  <path d="M162 176 Q150 144 166 134 Q174 150 168 176 Z" fill="#F2DC9B" stroke="#B88E23" stroke-width="1.2"></path>
-                  <circle cx="165" cy="177" r="5" fill="#8C1D32" stroke="#D4AF37" stroke-width="1.5"></circle>
-
-                  <!-- Tilak on Forehead -->
-                  <ellipse cx="185" cy="222" rx="2" ry="5" fill="#B91C1C"></ellipse>
-                  <circle cx="185" cy="215" r="1.5" fill="#F2DC9B"></circle>
-
-                  <!-- Expressive Anime Eyes (Groom) -->
-                  <g>
-                    <!-- Eyebrows -->
-                    <path d="M156 233 Q167 228 176 233" stroke="#24191B" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
-                    <path d="M194 233 Q203 228 214 233" stroke="#24191B" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
-                    <!-- Left Eye -->
-                    <ellipse cx="166" cy="246" rx="7.5" ry="8.5" fill="#1F1618"></ellipse>
-                    <circle cx="163.5" cy="243" r="2.8" fill="#FFFFFF"></circle>
-                    <circle cx="168.5" cy="249" r="1.3" fill="#FFFFFF"></circle>
-                    <!-- Right Eye -->
-                    <ellipse cx="204" cy="246" rx="7.5" ry="8.5" fill="#1F1618"></ellipse>
-                    <circle cx="201.5" cy="243" r="2.8" fill="#FFFFFF"></circle>
-                    <circle cx="206.5" cy="249" r="1.3" fill="#FFFFFF"></circle>
-                  </g>
-
-                  <!-- Soft Blush & Gentle Anime Smile -->
-                  <ellipse cx="156" cy="260" rx="6" ry="3" fill="#F08A8A" opacity="0.45"></ellipse>
-                  <ellipse cx="214" cy="260" rx="6" ry="3" fill="#F08A8A" opacity="0.45"></ellipse>
-                  <path d="M177 274 Q185 282 193 274" stroke="#8C3B3B" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
-                </g>
-
-                <!-- ================= BRIDE (SUPRIYA - RIGHT) ================= -->
-                <g id="anime-bride">
-                  <!-- Bridal Dupatta Veil Drape Behind Head -->
-                  <path d="M254 205 C242 260 238 360 245 470 H412 C416 360 404 260 382 205 Z" fill="#7A1527" stroke="#D4AF37" stroke-width="2"></path>
-                  <!-- Gold Zari Border on Veil -->
-                  <path d="M258 212 C248 275 245 365 252 470" stroke="#F2DC9B" stroke-width="2.5" stroke-dasharray="5 3" fill="none"></path>
-                  <path d="M378 212 C394 275 402 365 398 470" stroke="#F2DC9B" stroke-width="2.5" stroke-dasharray="5 3" fill="none"></path>
-
-                  <!-- Bridal Lehenga Blouse & Flared Skirt -->
-                  <path d="M252 470 C256 372 276 336 318 336 C360 336 382 372 388 470 Z" fill="url(#lehengaGrad)" stroke="#D4AF37" stroke-width="2"></path>
-                  <!-- Embroidered Gold Neckline & Choker -->
-                  <path d="M286 336 Q318 370 350 336" stroke="#F2DC9B" stroke-width="3" fill="none"></path>
-                  <path d="M294 324 Q318 342 342 324" stroke="#D4AF37" stroke-width="5" fill="none"></path>
-                  <circle cx="318" cy="336" r="4" fill="#1E6B52" stroke="#FFF2C6" stroke-width="1.2"></circle>
-                  <!-- Long Rani Haar Necklace -->
-                  <path d="M288 334 Q318 405 348 334" stroke="#F2DC9B" stroke-width="2.5" fill="none"></path>
-
-                  <!-- Neck -->
-                  <rect x="306" y="294" width="24" height="28" rx="10" fill="url(#skinTone)"></rect>
-
-                  <!-- Dark Flowing Hair Framing Face -->
-                  <path d="M272 232 C268 182 368 182 364 232 C368 282 362 325 352 345 H284 C274 325 268 282 272 232 Z" fill="#1A1214"></path>
-
-                  <!-- Anime Face (Bride) -->
-                  <path d="M280 238 C280 200 356 200 356 238 C356 276 338 300 318 300 C298 300 280 276 280 238 Z" fill="url(#skinTone)"></path>
-
-                  <!-- Center Parted Hair & Veil Crown -->
-                  <path d="M276 238 C278 205 304 196 318 206 C332 196 358 205 360 238 C354 218 336 212 318 214 C300 212 282 218 276 238 Z" fill="#1A1214"></path>
-                  <path d="M268 214 Q318 176 368 214" stroke="#F2DC9B" stroke-width="3.5" fill="none"></path>
-
-                  <!-- Maang Tikka & Matha Patti Jewelry -->
-                  <line x1="318" y1="196" x2="318" y2="218" stroke="#F2DC9B" stroke-width="2"></line>
-                  <circle cx="318" cy="221" r="5" fill="#F2DC9B" stroke="#8C1D32" stroke-width="1.5"></circle>
-                  <!-- Bindi -->
-                  <circle cx="318" cy="234" r="2.8" fill="#B91C1C"></circle>
-
-                  <!-- Jhumka Earrings & Delicate Nath (Nose Ring) -->
-                  <circle cx="277" cy="264" r="5" fill="#F2DC9B" stroke="#8C1D32" stroke-width="1.2"></circle>
-                  <circle cx="359" cy="264" r="5" fill="#F2DC9B" stroke="#8C1D32" stroke-width="1.2"></circle>
-                  <path d="M312 263 C304 265 304 274 313 273" stroke="#F2DC9B" stroke-width="1.5" fill="none"></path>
-
-                  <!-- Expressive Anime Eyes (Bride with Lashes) -->
-                  <g>
-                    <!-- Eyebrows -->
-                    <path d="M291 236 Q301 231 310 236" stroke="#24191B" stroke-width="2" stroke-linecap="round" fill="none"></path>
-                    <path d="M326 236 Q335 231 345 236" stroke="#24191B" stroke-width="2" stroke-linecap="round" fill="none"></path>
-                    <!-- Left Eye -->
-                    <ellipse cx="300" cy="249" rx="7.5" ry="9" fill="#1F1618"></ellipse>
-                    <path d="M291 245 Q300 238 309 245" stroke="#1F1618" stroke-width="2.4" fill="none"></path>
-                    <circle cx="297.5" cy="245.5" r="3" fill="#FFFFFF"></circle>
-                    <circle cx="302.5" cy="252" r="1.4" fill="#FFFFFF"></circle>
-                    <!-- Right Eye -->
-                    <ellipse cx="336" cy="249" rx="7.5" ry="9" fill="#1F1618"></ellipse>
-                    <path d="M327 245 Q336 238 345 245" stroke="#1F1618" stroke-width="2.4" fill="none"></path>
-                    <circle cx="333.5" cy="245.5" r="3" fill="#FFFFFF"></circle>
-                    <circle cx="338.5" cy="252" r="1.4" fill="#FFFFFF"></circle>
-                  </g>
-
-                  <!-- Rosy Blush & Sweet Anime Smile -->
-                  <ellipse cx="291" cy="263" rx="6.5" ry="3.2" fill="#F07888" opacity="0.5"></ellipse>
-                  <ellipse cx="345" cy="263" rx="6.5" ry="3.2" fill="#F07888" opacity="0.5"></ellipse>
-                  <path d="M311 275 Q318 282 325 275" stroke="#9E2A3B" stroke-width="2.2" stroke-linecap="round" fill="none"></path>
-                </g>
-
-                <!-- Shared Varmala (Floral Wedding Garlands) -->
-                <path d="M148 338 Q185 405 222 338" stroke="#FAF0D1" stroke-width="6" stroke-linecap="round" fill="none"></path>
-                <path d="M148 338 Q185 405 222 338" stroke="#E11D48" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round" fill="none"></path>
-                <path d="M284 338 Q318 402 352 338" stroke="#FAF0D1" stroke-width="6" stroke-linecap="round" fill="none"></path>
-                <path d="M284 338 Q318 402 352 338" stroke="#E11D48" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round" fill="none"></path>
-
-                <!-- Bottom Vignette & Caption Ribbon -->
-                <rect x="0" y="455" width="500" height="45" fill="#24050B" fill-opacity="0.72"></rect>
-                <text x="250" y="482" text-anchor="middle" fill="#F2DC9B" font-family="Cormorant Garamond, Georgia, serif" font-size="18" font-style="italic" letter-spacing="1.5">
-                  Nikhil &amp; Supriya • Forever Begins
-                </text>
-              </svg>
-            </div>
-
-            <!-- Optional Button to Load Custom Couple Anime File -->
-            <label for="couple-anime-picker" class="mt-3 cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-gold-400/60 bg-white text-[11px] font-medium text-maroon-900 hover:bg-gold-100 transition shadow-sm">
-              <svg class="w-3.5 h-3.5 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-              </svg>
-              <span>Use Custom Couple Image</span>
-              <input id="couple-anime-picker" type="file" accept="image/*" class="hidden">
-            </label>
+        <div class="pt-4 grid grid-cols-2 gap-4 max-w-md mx-auto">
+          <div class="rounded-2xl bg-white border border-gold-400/50 p-4 text-center">
+            <p class="text-[11px] uppercase tracking-widest text-gold-600 font-semibold">The Groom</p>
+            <p class="font-serif text-2xl font-bold text-maroon-950 mt-0.5">Nikhil</p>
           </div>
-
-          <!-- Blessings & Story Copy (Right / Bottom) -->
-          <div class="lg:col-span-6 text-center lg:text-left space-y-5">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-maroon-900 text-gold-200 text-xs font-semibold uppercase tracking-[0.22em]">
-              Two Souls, One Sacred Path
-            </span>
-            <h2 class="font-display text-3xl sm:text-4xl text-maroon-950 font-bold leading-snug">
-              Nikhil &amp; Supriya
-            </h2>
-            <div class="flex items-center justify-center lg:justify-start gap-3">
-              <span class="h-[1px] w-14 bg-gold-500"></span>
-              <span class="text-gold-600">✦</span>
-              <span class="h-[1px] w-14 bg-gold-500"></span>
-            </div>
-            <p class="font-serif italic text-xl sm:text-2xl text-maroon-900 leading-relaxed">
-              “Guided by the wisdom of our parents, the warmth of our elders, and divine grace, we step forward hand in hand into a lifetime of devotion, laughter, and shared dreams.”
-            </p>
-            <p class="text-sm sm:text-base text-maroon-800/90 leading-relaxed">
-              As we exchange garlands by the serene Sataar River in Orchha, your presence and heartfelt blessings will be the greatest gift of all.
-            </p>
-
-            <div class="pt-2 grid grid-cols-2 gap-4 max-w-md mx-auto lg:mx-0">
-              <div class="rounded-2xl bg-white border border-gold-400/50 p-4 text-center">
-                <p class="text-[11px] uppercase tracking-widest text-gold-600 font-semibold">The Groom</p>
-                <p class="font-serif text-xl font-bold text-maroon-950 mt-0.5">Nikhil</p>
-              </div>
-              <div class="rounded-2xl bg-white border border-gold-400/50 p-4 text-center">
-                <p class="text-[11px] uppercase tracking-widest text-gold-600 font-semibold">The Bride</p>
-                <p class="font-serif text-xl font-bold text-maroon-950 mt-0.5">Supriya</p>
-              </div>
-            </div>
+          <div class="rounded-2xl bg-white border border-gold-400/50 p-4 text-center">
+            <p class="text-[11px] uppercase tracking-widest text-gold-600 font-semibold">The Bride</p>
+            <p class="font-serif text-2xl font-bold text-maroon-950 mt-0.5">Supriya</p>
           </div>
-
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. WEDDING EVENTS & SCHEDULE TIMELINE SECTION -->
+  <!-- 3. WEDDING EVENTS & SCHEDULE TIMELINE SECTION -->
   <section id="schedule" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-ivory-texture relative">
     <div class="max-w-5xl mx-auto">
       <!-- Section Header -->
@@ -1356,7 +334,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </h2>
         <div class="flex items-center justify-center gap-3 my-4">
           <span class="h-[1px] w-16 bg-gold-500"></span>
-          <span class="text-gold-600">✦</span>
+          <span class="text-gold-600">&#10022;</span>
           <span class="h-[1px] w-16 bg-gold-500"></span>
         </div>
         <p class="font-serif text-lg sm:text-xl text-maroon-800">
@@ -1364,15 +342,27 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </p>
       </div>
 
-      <!-- Day Switcher Tabs (Mobile/Tablet Friendly + View All Option) -->
+      <!-- Day Switcher Tabs -->
       <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
-        <button type="button" data-day-tab="all" class="day-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition bg-maroon-900 text-gold-200 shadow-md border border-maroon-900">
+        <button
+          type="button"
+          data-day-tab="all"
+          class="day-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition bg-maroon-900 text-gold-200 shadow-md border border-maroon-900"
+        >
           All Days
         </button>
-        <button type="button" data-day-tab="day1" class="day-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition bg-ivory-50 text-maroon-900 border border-gold-400/60 hover:bg-gold-100">
+        <button
+          type="button"
+          data-day-tab="day1"
+          class="day-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition bg-ivory-50 text-maroon-900 border border-gold-400/60 hover:bg-gold-100"
+        >
           30 Jan
         </button>
-        <button type="button" data-day-tab="day2" class="day-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition bg-ivory-50 text-maroon-900 border border-gold-400/60 hover:bg-gold-100">
+        <button
+          type="button"
+          data-day-tab="day2"
+          class="day-tab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition bg-ivory-50 text-maroon-900 border border-gold-400/60 hover:bg-gold-100"
+        >
           31 Jan
         </button>
       </div>
@@ -1395,12 +385,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
           </div>
 
-          <!-- Day 1 Timeline Items (Exclusively Haldi & Sangeet) -->
           <div class="relative pl-6 border-l-2 border-gold-400/60 space-y-6">
             <!-- 12:00 – 15:00 Haldi -->
             <div class="relative rounded-2xl p-4 -ml-2 bg-gradient-to-br from-pastel-lavender/70 via-pastel-offwhite to-pastel-pink/70 border border-gold-400/50">
               <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-gold-400 ring-4 ring-pastel-lavender"></span>
-              <p class="text-xs font-semibold uppercase tracking-wider text-maroon-800">12:00 – 15:00</p>
+              <p class="text-xs font-semibold uppercase tracking-wider text-maroon-800">12:00 &ndash; 15:00</p>
               <h4 class="font-serif text-xl font-bold text-maroon-950 mt-1">Haldi</h4>
               <p class="mt-2 pt-2 border-t border-maroon-900/10 text-xs sm:text-sm text-maroon-900">
                 <strong>Theme &amp; Dress Code:</strong> join us in soft lavender, off-white, or baby pink ensembles!
@@ -1410,7 +399,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <!-- 18:30 – 22:00 Sangeet & Engagement -->
             <div class="relative">
               <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-maroon-800 ring-4 ring-gold-200"></span>
-              <p class="text-xs font-semibold uppercase tracking-wider text-gold-600">18:30 – 22:00</p>
+              <p class="text-xs font-semibold uppercase tracking-wider text-gold-600">18:30 &ndash; 22:00</p>
               <h4 class="font-serif text-xl font-bold text-maroon-950">Sangeet &amp; Engagement</h4>
               <p class="text-sm text-maroon-800/85 mt-0.5">Evening music, dance &amp; ring ceremony celebrated together with family and friends.</p>
             </div>
@@ -1422,7 +411,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <div class="border-b border-gold-400/35 pb-5 mb-6 flex items-center justify-between gap-4">
             <div>
               <span class="inline-block px-3 py-1 rounded-full bg-maroon-900 text-gold-200 text-[11px] font-semibold uppercase tracking-widest">
-                Day Two • Shubh Vivah
+                Day Two &bull; Shubh Vivah
               </span>
               <h3 class="font-serif text-2xl sm:text-3xl font-bold text-maroon-950 mt-2">
                 Sunday, 31 January 2027
@@ -1433,27 +422,26 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
           </div>
 
-          <!-- Day 2 Timeline Items (Exclusively Phere & Barat & Teeka) -->
           <div class="relative pl-6 border-l-2 border-gold-400/60 space-y-6">
             <!-- 11:00 – 14:00 Phere -->
             <div class="relative rounded-2xl p-4 -ml-2 bg-maroon-950 text-ivory-50 border border-gold-400/60 shadow-md">
               <span class="absolute -left-[23px] top-5 w-3.5 h-3.5 rounded-full bg-gold-300 ring-4 ring-maroon-800"></span>
               <div class="flex items-center justify-between gap-2">
-                <p class="text-xs font-semibold uppercase tracking-wider text-gold-300">11:00 – 14:00</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-gold-300">11:00 &ndash; 14:00</p>
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-gold-400/20 text-gold-200 border border-gold-400/40">
                   Sacred Vows
                 </span>
               </div>
               <h4 class="font-serif text-2xl font-bold text-gold-200 mt-1">Phere</h4>
               <p class="text-sm text-ivory-200/90 mt-1 leading-relaxed">
-                Sacred wedding vows &amp; blessings around the holy fire amidst Vedic chants and elders’ grace.
+                Sacred wedding vows &amp; blessings around the holy fire amidst Vedic chants and elders&rsquo; grace.
               </p>
             </div>
 
             <!-- 18:00 – 22:00 Barat & Teeka -->
             <div class="relative">
               <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-maroon-800 ring-4 ring-gold-200"></span>
-              <p class="text-xs font-semibold uppercase tracking-wider text-gold-600">18:00 – 22:00</p>
+              <p class="text-xs font-semibold uppercase tracking-wider text-gold-600">18:00 &ndash; 22:00</p>
               <h4 class="font-serif text-xl font-bold text-maroon-950">Barat &amp; Teeka</h4>
               <p class="text-sm text-maroon-800/85 mt-0.5">Festive procession &amp; traditional reception filled with music, blessings, and warm hospitality.</p>
             </div>
@@ -1463,101 +451,114 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
   </section>
 
-  <!-- 3. VENUE & TRAVEL DETAILS SECTION -->
+  <!-- 4. VENUE & TRAVEL DETAILS SECTION -->
   <section id="venue" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-maroon-950 via-river-950 to-maroon-950 text-ivory-50 relative overflow-hidden">
-    <!-- Orchha River Stone Resort Architectural & Riverside Backdrop -->
+    <!-- Subtle Ivory Architectural Watermark of Orchha River Stone Resort -->
     <div class="pointer-events-none absolute inset-0 overflow-hidden">
-      <svg viewBox="0 0 1440 760" class="w-full h-full object-cover opacity-35" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <svg viewBox="0 0 1440 760" class="w-full h-full opacity-20" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <radialGradient id="resortMoonGlow" cx="50%" cy="22%" r="48%">
-            <stop offset="0%" stop-color="#F2DC9B" stop-opacity="0.45"></stop>
-            <stop offset="50%" stop-color="#B88E23" stop-opacity="0.16"></stop>
-            <stop offset="100%" stop-color="#163836" stop-opacity="0"></stop>
-          </radialGradient>
-          <linearGradient id="resortSandstone" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#E5C168" stop-opacity="0.55"></stop>
-            <stop offset="65%" stop-color="#9A6B38" stop-opacity="0.38"></stop>
-            <stop offset="100%" stop-color="#163836" stop-opacity="0.85"></stop>
+          <linearGradient id="ivoryFacade" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#EAD8BE" stop-opacity="0.3" />
           </linearGradient>
-          <linearGradient id="sataarWater" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#163836" stop-opacity="0.82"></stop>
-            <stop offset="100%" stop-color="#0E2424" stop-opacity="0.96"></stop>
+          <linearGradient id="poolWater" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#3A8984" stop-opacity="0.65" />
+            <stop offset="100%" stop-color="#0E2424" stop-opacity="0.9" />
           </linearGradient>
+          <pattern id="checkeredTile" width="32" height="32" patternUnits="userSpaceOnUse">
+            <rect width="16" height="16" fill="#FFFDF9" fill-opacity="0.22" />
+            <rect x="16" y="16" width="16" height="16" fill="#FFFDF9" fill-opacity="0.22" />
+          </pattern>
         </defs>
 
-        <!-- Ambient Warm Lantern & Twilight Sky -->
-        <rect width="1440" height="760" fill="url(#resortMoonGlow)"></rect>
-
-        <!-- Distant Bundela Hills & Riverside Trees -->
-        <path d="M0 440 Q240 375 510 420 T1040 405 T1440 435 L1440 560 L0 560 Z" fill="#163836" fill-opacity="0.65"></path>
-
-        <!-- Orchha River Stone Resort Sandstone Pavilion & Arches -->
-        <g fill="url(#resortSandstone)">
-          <!-- Left Sandstone Villa & Jharokha -->
-          <path d="M150 280 L158 245 L166 280 Z"></path>
-          <path d="M110 325 C110 295 140 280 158 280 C176 280 206 295 206 325 Z"></path>
-          <rect x="96" y="325" width="124" height="10" rx="2"></rect>
-          <rect x="108" y="335" width="8" height="115"></rect>
-          <rect x="140" y="335" width="8" height="115"></rect>
-          <rect x="172" y="335" width="8" height="115"></rect>
-          <rect x="200" y="335" width="8" height="115"></rect>
-          <rect x="82" y="450" width="152" height="65" rx="4"></rect>
-
-          <!-- Center Resort Archway & Courtyard Roofline -->
-          <rect x="460" y="385" width="520" height="12" rx="3"></rect>
-          <path d="M490 515 V425 C490 398 565 398 565 425 V515 H490 Z" fill="#24050B" fill-opacity="0.45" stroke="#E5C168" stroke-width="1.5"></path>
-          <path d="M605 515 V425 C605 398 680 398 680 425 V515 H605 Z" fill="#24050B" fill-opacity="0.45" stroke="#E5C168" stroke-width="1.5"></path>
-          <path d="M760 515 V425 C760 398 835 398 835 425 V515 H760 Z" fill="#24050B" fill-opacity="0.45" stroke="#E5C168" stroke-width="1.5"></path>
-          <path d="M875 515 V425 C875 398 950 398 950 425 V515 H875 Z" fill="#24050B" fill-opacity="0.45" stroke="#E5C168" stroke-width="1.5"></path>
-
-          <!-- Right Sandstone Chhatri Spire -->
-          <path d="M1275 268 L1283 232 L1291 268 Z"></path>
-          <path d="M1232 315 C1232 284 1264 268 1283 268 C1302 268 1334 284 1334 315 Z"></path>
-          <rect x="1218" y="315" width="130" height="10" rx="2"></rect>
-          <rect x="1232" y="325" width="8" height="125"></rect>
-          <rect x="1264" y="325" width="8" height="125"></rect>
-          <rect x="1296" y="325" width="8" height="125"></rect>
-          <rect x="1326" y="325" width="8" height="125"></rect>
-          <rect x="1204" y="450" width="158" height="65" rx="4"></rect>
+        <!-- Three-Story Neoclassical Facade with Tall Arched Banquet Windows -->
+        <g fill="url(#ivoryFacade)" stroke="#FFFDF9" stroke-width="1" stroke-opacity="0.35">
+          <rect x="120" y="210" width="520" height="230" rx="2" />
+          <rect x="640" y="235" width="680" height="205" rx="2" />
+          <!-- Top Balustrade Roofline -->
+          <rect x="112" y="196" width="536" height="14" rx="2" />
+          <rect x="636" y="221" width="690" height="14" rx="2" />
+          <!-- Tall Arched Banquet Windows -->
+          <path d="M700 440 V310 C700 265 770 265 770 310 V440 Z" fill="#0E2424" fill-opacity="0.35" />
+          <path d="M800 440 V310 C800 265 870 265 870 310 V440 Z" fill="#0E2424" fill-opacity="0.35" />
+          <path d="M900 440 V310 C900 265 970 265 970 310 V440 Z" fill="#0E2424" fill-opacity="0.35" />
+          <path d="M1000 440 V310 C1000 265 1070 265 1070 310 V440 Z" fill="#0E2424" fill-opacity="0.35" />
+          <path d="M1100 440 V310 C1100 265 1170 265 1170 310 V440 Z" fill="#0E2424" fill-opacity="0.35" />
+          <!-- Left Wing Rectangular Windows -->
+          <rect x="175" y="255" width="56" height="62" fill="#0E2424" fill-opacity="0.28" />
+          <rect x="265" y="255" width="56" height="62" fill="#0E2424" fill-opacity="0.28" />
+          <rect x="355" y="255" width="56" height="62" fill="#0E2424" fill-opacity="0.28" />
+          <rect x="445" y="255" width="56" height="62" fill="#0E2424" fill-opacity="0.28" />
         </g>
 
-        <!-- Manicured Riverside Lawn & Stone Embankment -->
-        <rect x="0" y="515" width="1440" height="45" fill="#173A2A" fill-opacity="0.85"></rect>
-        <line x1="0" y1="560" x2="1440" y2="560" stroke="#D4AF37" stroke-width="1.5" stroke-opacity="0.45"></line>
+        <!-- Central White Colonnaded Dome Gazebo with Balustrade Railings -->
+        <g transform="translate(520, 155)" stroke="#FFFDF9" stroke-opacity="0.55">
+          <!-- Spire & Dome -->
+          <path d="M192 22 L200 -4 L208 22 Z" fill="#FFFDF9" fill-opacity="0.6" />
+          <path d="M96 90 C96 36 144 22 200 22 C256 22 304 36 304 90 Z" fill="#FFFDF9" fill-opacity="0.55" />
+          <rect x="86" y="90" width="228" height="16" rx="4" fill="#FFFDF9" fill-opacity="0.65" />
+          <!-- Fluted Columns -->
+          <rect x="116" y="106" width="12" height="150" fill="#FFFDF9" fill-opacity="0.5" />
+          <rect x="168" y="106" width="12" height="150" fill="#FFFDF9" fill-opacity="0.5" />
+          <rect x="220" y="106" width="12" height="150" fill="#FFFDF9" fill-opacity="0.5" />
+          <rect x="272" y="106" width="12" height="150" fill="#FFFDF9" fill-opacity="0.5" />
+          <!-- Balustrade Deck Railing -->
+          <rect x="42" y="256" width="316" height="10" rx="2" fill="#FFFDF9" fill-opacity="0.6" />
+          <rect x="42" y="286" width="316" height="12" rx="2" fill="#FFFDF9" fill-opacity="0.65" />
+          <path d="M62 266 V286 M84 266 V286 M106 266 V286 M128 266 V286 M150 266 V286 M172 266 V286 M194 266 V286 M216 266 V286 M238 266 V286 M260 266 V286 M282 266 V286 M304 266 V286 M326 266 V286" stroke-width="4" />
+        </g>
 
-        <!-- Sataar River Foreground & Golden Shimmer -->
-        <rect x="0" y="560" width="1440" height="200" fill="url(#sataarWater)"></rect>
-        <path d="M140 595 H410 M580 620 H920 M1080 592 H1340 M280 655 H690 M840 685 H1220" stroke="#F2DC9B" stroke-width="2" stroke-linecap="round" stroke-opacity="0.4"></path>
+        <!-- Palm Trees Flanking the Pool -->
+        <g stroke="#EAD8BE" stroke-width="2" fill="none" opacity="0.55">
+          <!-- Left Palm -->
+          <path d="M260 510 Q248 415 242 330" stroke-width="8" stroke="#EAD8BE" />
+          <path d="M242 330 Q185 305 145 340 M242 330 Q195 275 165 280 M242 330 Q260 265 295 275 M242 330 Q305 295 340 330" stroke-width="3" />
+          <!-- Right Palm -->
+          <path d="M1180 510 Q1192 415 1198 330" stroke-width="8" stroke="#EAD8BE" />
+          <path d="M1198 330 Q1140 305 1100 340 M1198 330 Q1150 275 1120 280 M1198 330 Q1215 265 1250 275 M1198 330 Q1260 295 1295 330" stroke-width="3" />
+        </g>
+
+        <!-- Turquoise Pool with Steps -->
+        <rect x="0" y="455" width="1440" height="145" fill="url(#poolWater)" />
+        <g fill="#FFFDF9" fill-opacity="0.22">
+          <rect x="920" y="455" width="110" height="14" />
+          <rect x="935" y="472" width="110" height="14" />
+          <rect x="950" y="489" width="110" height="14" />
+        </g>
+        <path d="M140 500 H410 M580 525 H890 M1080 508 H1340 M280 560 H690" stroke="#FAF0D1" stroke-width="2" stroke-linecap="round" stroke-opacity="0.35" />
+
+        <!-- Checkered Black-and-White Promenade -->
+        <rect x="0" y="600" width="1440" height="160" fill="url(#checkeredTile)" />
       </svg>
     </div>
 
     <div class="max-w-4xl mx-auto relative z-10">
       <!-- Section Header -->
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-300">By the Peaceful Sataar River</span>
+        <span class="text-xs font-semibold uppercase tracking-[0.28em] text-gold-300">Orchha, Madhya Pradesh</span>
         <h2 class="font-display text-3xl sm:text-5xl gold-gradient-text font-bold mt-2">
           Orchha River Stone Resort
         </h2>
         <div class="flex items-center justify-center gap-3 my-4">
           <span class="h-[1px] w-16 bg-gold-400"></span>
-          <span class="text-gold-300">✦</span>
+          <span class="text-gold-300">&#10022;</span>
           <span class="h-[1px] w-16 bg-gold-400"></span>
         </div>
         <p class="font-serif text-lg sm:text-xl text-ivory-200">
-          Nestled beside the serene Sataar River in Orchha, surrounded by tranquil gardens and timeless sandstone charm.
+          Nestled in Orchha, surrounded by tranquil gardens and timeless sandstone charm.
         </p>
       </div>
 
-      <!-- Two-Card Venue & Transit Layout -->
+      <!-- Two Aligned Side-by-Side Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
-        <!-- Card 1: The Wedding Venue -->
-        <div class="rounded-3xl bg-maroon-950/80 border border-gold-400/55 p-7 md:p-8 backdrop-blur-md shadow-auspicious flex flex-col justify-between">
+        <!-- Left Card: The Wedding Venue -->
+        <div class="rounded-3xl bg-maroon-950/85 border border-gold-400/55 p-7 md:p-8 backdrop-blur-md shadow-auspicious flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-3.5 mb-5">
               <div class="w-11 h-11 rounded-2xl bg-gold-400/15 border border-gold-400/45 flex items-center justify-center text-gold-300 shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
               </div>
               <p class="text-xs uppercase tracking-[0.22em] text-gold-300 font-semibold">The Wedding Venue</p>
@@ -1565,109 +566,112 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory-50">
               Orchha River Stone Resort
             </h3>
-            <p class="text-sm sm:text-base text-ivory-200/90 mt-3 leading-relaxed">
-              Near Sataar River, Orchha,<br>
-              Madhya Pradesh 472246
+            <p class="text-sm sm:text-base text-ivory-200/90 mt-2 leading-relaxed">
+              Orchha, Madhya Pradesh 472246
             </p>
+
+            <!-- Subtle Resort Highlight Pills -->
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-200 text-[11px] font-medium">
+                Poolside Gazebo &amp; Lawns
+              </span>
+              <span class="px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-200 text-[11px] font-medium">
+                Checkered Promenade
+              </span>
+            </div>
           </div>
 
-          <!-- Clickable Custom Illustrated Orchha Map (100% reliable in previews & live domain) -->
+          <!-- Clickable Custom Illustrated Map -->
           <div class="mt-6 pt-5 border-t border-gold-400/25">
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Orchha+River+Stone+Resort+Orchha+Madhya+Pradesh+472246" target="_blank" rel="noopener noreferrer" aria-label="Open Orchha River Stone Resort location in Google Maps" class="group block relative rounded-2xl overflow-hidden border border-gold-400/60 bg-ivory-100 shadow-md hover:border-gold-300 hover:shadow-gold transition">
-              <!-- Custom SVG Illustrated Map of Orchha & Sataar River -->
+            <div class="h-2.5 w-full rounded-t-lg checkered-promenade opacity-60 mb-1.5"></div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Orchha+River+Stone+Resort+Orchha+Madhya+Pradesh+472246"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Orchha River Stone Resort location in Google Maps"
+              class="group block relative rounded-2xl overflow-hidden border border-gold-400/60 bg-ivory-100 shadow-md hover:border-gold-300 hover:shadow-gold transition"
+            >
               <svg viewBox="0 0 420 220" class="w-full h-44 sm:h-48 block" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <linearGradient id="mapLandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#F7EFE2"></stop>
-                    <stop offset="100%" stop-color="#EAD8BE"></stop>
+                    <stop offset="0%" stop-color="#F7EFE2" />
+                    <stop offset="100%" stop-color="#EAD8BE" />
                   </linearGradient>
-                  <linearGradient id="riverFlowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#2A6F6B"></stop>
-                    <stop offset="50%" stop-color="#3A8984"></stop>
-                    <stop offset="100%" stop-color="#1E524F"></stop>
+                  <linearGradient id="betwaRiverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2A6F6B" />
+                    <stop offset="50%" stop-color="#3A8984" />
+                    <stop offset="100%" stop-color="#1E524F" />
                   </linearGradient>
                 </defs>
 
                 <!-- Warm Parchment Terrain Base -->
-                <rect width="420" height="220" fill="url(#mapLandGrad)"></rect>
+                <rect width="420" height="220" fill="url(#mapLandGrad)" />
 
-                <!-- Subtle Map Grid Lines -->
+                <!-- Subtle Map Grid -->
                 <g stroke="#C89D66" stroke-width="0.6" stroke-opacity="0.35">
-                  <line x1="0" y1="55" x2="420" y2="55"></line>
-                  <line x1="0" y1="110" x2="420" y2="110"></line>
-                  <line x1="0" y1="165" x2="420" y2="165"></line>
-                  <line x1="105" y1="0" x2="105" y2="220"></line>
-                  <line x1="210" y1="0" x2="210" y2="220"></line>
-                  <line x1="315" y1="0" x2="315" y2="220"></line>
+                  <line x1="0" y1="55" x2="420" y2="55" />
+                  <line x1="0" y1="110" x2="420" y2="110" />
+                  <line x1="0" y1="165" x2="420" y2="165" />
+                  <line x1="105" y1="0" x2="105" y2="220" />
+                  <line x1="210" y1="0" x2="210" y2="220" />
+                  <line x1="315" y1="0" x2="315" y2="220" />
                 </g>
 
-                <!-- Lush Green Resort & Riverside Grounds -->
-                <path d="M135 55 C175 40 245 45 270 85 C285 112 260 155 215 158 C170 160 125 130 120 95 C116 74 122 60 135 55 Z" fill="#DCEAD9" stroke="#8EB387" stroke-width="1.2"></path>
-                <circle cx="152" cy="84" r="9" fill="#B5D3AF"></circle>
-                <circle cx="242" cy="78" r="11" fill="#B5D3AF"></circle>
-                <circle cx="235" cy="128" r="8" fill="#B5D3AF"></circle>
+                <!-- Lush Green Resort Grounds -->
+                <path d="M135 55 C175 40 245 45 270 85 C285 112 260 155 215 158 C170 160 125 130 120 95 C116 74 122 60 135 55 Z" fill="#DCEAD9" stroke="#8EB387" stroke-width="1.2" />
+                <circle cx="152" cy="84" r="9" fill="#B5D3AF" />
+                <circle cx="242" cy="78" r="11" fill="#B5D3AF" />
+                <circle cx="235" cy="128" r="8" fill="#B5D3AF" />
 
-                <!-- Sataar River & Betwa River Bend -->
-                <path d="M-10 150 Q95 142 165 168 T335 162 T435 135" stroke="url(#riverFlowGrad)" stroke-width="24" stroke-linecap="round" fill="none"></path>
-                <path d="M-10 150 Q95 142 165 168 T335 162 T435 135" stroke="#A7DBD7" stroke-width="1.5" stroke-dasharray="10 8" stroke-linecap="round" fill="none" opacity="0.7"></path>
-                <!-- Tributary Bend -->
-                <path d="M295 164 Q320 105 365 65 T430 25" stroke="url(#riverFlowGrad)" stroke-width="14" stroke-linecap="round" fill="none"></path>
-
-                <!-- River Labels -->
-                <text x="58" y="153" fill="#FFFDF9" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.4" transform="rotate(-3 58 153)">
-                  SATAAR RIVER
-                </text>
-                <text x="330" y="112" fill="#FFFDF9" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="600" letter-spacing="1.2" transform="rotate(-48 330 112)">
+                <!-- Betwa River -->
+                <path d="M295 164 Q320 105 365 65 T430 25" stroke="url(#betwaRiverGrad)" stroke-width="16" stroke-linecap="round" fill="none" />
+                <text x="328" y="114" fill="#FFFDF9" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="600" letter-spacing="1.2" transform="rotate(-48 328 114)">
                   BETWA RIVER
                 </text>
 
-                <!-- Jhansi - Orchha Highway / Approach Road -->
-                <path d="M18 18 Q95 36 155 68 T205 104" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none"></path>
-                <path d="M18 18 Q95 36 155 68 T205 104" stroke="#B88E23" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" fill="none"></path>
+                <!-- Jhansi - Orchha Rd -->
+                <path d="M18 18 Q95 36 155 68 T205 104" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" />
+                <path d="M18 18 Q95 36 155 68 T205 104" stroke="#B88E23" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" fill="none" />
                 <text x="24" y="34" fill="#6E1425" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="600" transform="rotate(14 24 34)">
-                  Jhansi – Orchha Rd
+                  Jhansi &ndash; Orchha Rd
                 </text>
 
-                <!-- Orchha Heritage Fort & Chhatris Landmark (Right Bank) -->
+                <!-- Orchha Fort & Chhatris Landmark -->
                 <g transform="translate(324, 174)">
-                  <rect x="0" y="8" width="24" height="10" rx="1.5" fill="#C89D66" stroke="#6E1425" stroke-width="1"></rect>
-                  <path d="M2 8 C2 2 10 2 10 8 M14 8 C14 2 22 2 22 8" fill="#D4AF37" stroke="#6E1425" stroke-width="1"></path>
+                  <rect x="0" y="8" width="24" height="10" rx="1.5" fill="#C89D66" stroke="#6E1425" stroke-width="1" />
+                  <path d="M2 8 C2 2 10 2 10 8 M14 8 C14 2 22 2 22 8" fill="#D4AF37" stroke="#6E1425" stroke-width="1" />
                   <text x="12" y="28" text-anchor="middle" fill="#3B0912" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700">
                     Orchha Fort &amp; Chhatris
                   </text>
                 </g>
 
-                <!-- Compass Rose (Top Right) -->
+                <!-- Compass Rose -->
                 <g transform="translate(384, 32)">
-                  <circle cx="0" cy="0" r="14" fill="#FFFDF9" fill-opacity="0.88" stroke="#B88E23" stroke-width="1"></circle>
-                  <polygon points="0,-10 3,0 0,10 -3,0" fill="#6E1425"></polygon>
+                  <circle cx="0" cy="0" r="14" fill="#FFFDF9" fill-opacity="0.88" stroke="#B88E23" stroke-width="1" />
+                  <polygon points="0,-10 3,0 0,10 -3,0" fill="#6E1425" />
                   <text x="0" y="-16" text-anchor="middle" fill="#3B0912" font-family="Plus Jakarta Sans, sans-serif" font-size="7" font-weight="700">N</text>
                 </g>
 
-                <!-- Animated Pulsing Pin Marker at Orchha River Stone Resort -->
+                <!-- Pulsing Resort Pin -->
                 <g transform="translate(205, 102)">
-                  <!-- Pulse Ring -->
                   <circle cx="0" cy="0" r="18" fill="#8C1D32" fill-opacity="0.22">
-                    <animate attributeName="r" values="10;24;10" dur="2.4s" repeatCount="indefinite"></animate>
-                    <animate attributeName="fill-opacity" values="0.35;0.04;0.35" dur="2.4s" repeatCount="indefinite"></animate>
+                    <animate attributeName="r" values="10;24;10" dur="2.4s" repeatCount="indefinite" />
+                    <animate attributeName="fill-opacity" values="0.35;0.04;0.35" dur="2.4s" repeatCount="indefinite" />
                   </circle>
-                  <!-- Ground Shadow -->
-                  <ellipse cx="0" cy="2" rx="7" ry="3" fill="#24050B" fill-opacity="0.35"></ellipse>
-                  <!-- Teardrop Map Pin -->
-                  <path d="M0 -30 C-10 -30 -17 -22 -17 -13 C-17 -3 0 2 0 2 C0 2 17 -3 17 -13 C17 -22 10 -30 0 -30 Z" fill="#6E1425" stroke="#F2DC9B" stroke-width="2"></path>
-                  <circle cx="0" cy="-14" r="5.5" fill="#F2DC9B"></circle>
+                  <ellipse cx="0" cy="2" rx="7" ry="3" fill="#24050B" fill-opacity="0.35" />
+                  <path d="M0 -30 C-10 -30 -17 -22 -17 -13 C-17 -3 0 2 0 2 C0 2 17 -3 17 -13 C17 -22 10 -30 0 -30 Z" fill="#6E1425" stroke="#F2DC9B" stroke-width="2" />
+                  <circle cx="0" cy="-14" r="5.5" fill="#F2DC9B" />
 
-                  <!-- Resort Label Callout Pill -->
                   <g transform="translate(0, -48)">
-                    <rect x="-92" y="-11" width="184" height="22" rx="11" fill="#24050B" stroke="#D4AF37" stroke-width="1.3"></rect>
+                    <rect x="-76" y="-11" width="152" height="22" rx="11" fill="#24050B" stroke="#D4AF37" stroke-width="1.3" />
                     <text x="0" y="3" text-anchor="middle" fill="#FAF0D1" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="600">
-                      Orchha River Stone Resort • Near Sataar River
+                      Orchha River Stone Resort
                     </text>
                   </g>
                 </g>
               </svg>
 
-              <!-- Sleek Interactive Overlay Pill -->
+              <!-- Interactive Overlay Pill -->
               <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-maroon-950/90 via-maroon-950/55 to-transparent flex items-center justify-between">
                 <span class="text-[11px] font-medium text-ivory-100 pl-1">
                   Orchha, Madhya Pradesh
@@ -1675,7 +679,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-400 text-maroon-950 text-[11px] font-bold tracking-wide shadow-md group-hover:bg-gold-300 transition">
                   <span>Tap to Open in Google Maps</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                   </svg>
                 </span>
               </div>
@@ -1683,12 +687,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </div>
         </div>
 
-        <!-- Card 2: Nearest Transit Hubs -->
-        <div class="rounded-3xl bg-maroon-950/80 border border-gold-400/55 p-7 md:p-8 backdrop-blur-md shadow-auspicious flex flex-col">
+        <!-- Right Card: Nearest Transit Hubs -->
+        <div class="rounded-3xl bg-maroon-950/85 border border-gold-400/55 p-7 md:p-8 backdrop-blur-md shadow-auspicious flex flex-col">
           <div class="flex items-center gap-3.5 mb-5">
             <div class="w-11 h-11 rounded-2xl bg-gold-400/15 border border-gold-400/45 flex items-center justify-center text-gold-300 shrink-0">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
               </svg>
             </div>
             <p class="text-xs uppercase tracking-[0.22em] text-gold-300 font-semibold">Nearest Transit Hubs</p>
@@ -1701,7 +705,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 Jhansi Railway Station
               </h3>
               <p class="text-sm sm:text-base text-ivory-200/85 mt-1.5">
-                VGLJ • ~16 km / 25 mins drive
+                VGLJ &bull; ~16 km / 25 mins drive
               </p>
             </div>
 
@@ -1711,7 +715,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 Gwalior Airport
               </h3>
               <p class="text-sm sm:text-base text-ivory-200/85 mt-1.5">
-                GWL • ~1.5 hrs drive
+                GWL &bull; ~1.5 hrs drive
               </p>
             </div>
           </div>
@@ -1720,7 +724,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
   </section>
 
-  <!-- 4. EMBEDDED RSVP SECTION -->
+  <!-- 5. DIRECT RSVP SECTION ONLY -->
   <section id="rsvp" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-ivory-texture relative">
     <div class="max-w-4xl mx-auto">
       <!-- Section Header -->
@@ -1731,7 +735,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </h2>
         <div class="flex items-center justify-center gap-3 my-4">
           <span class="h-[1px] w-16 bg-gold-500"></span>
-          <span class="text-gold-600">✦</span>
+          <span class="text-gold-600">&#10022;</span>
           <span class="h-[1px] w-16 bg-gold-500"></span>
         </div>
         <p class="font-serif text-lg sm:text-xl text-maroon-800">
@@ -1739,43 +743,57 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </p>
       </div>
 
-      <!-- DIRECT RSVP FORM -->
+      <!-- DIRECT RSVP CARD -->
       <div id="builtin-rsvp-panel" class="bg-ivory-50 rounded-3xl border border-gold-400/65 shadow-auspicious p-6 sm:p-10 gold-border-double">
-        <form id="wedding-rsvp-form" class="space-y-6" novalidate="">
-          <!-- Row 1: Full Name & Phone/WhatsApp -->
+        <form id="wedding-rsvp-form" class="space-y-6" novalidate>
+          <!-- Row 1: Guest Name & Phone -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label for="guest-name" class="block text-xs font-semibold uppercase tracking-wider text-maroon-900 mb-2">
                 Full Name <span class="text-maroon-600">*</span>
               </label>
-              <input id="guest-name" name="fullName" type="text" required="" placeholder="e.g., Aarav Sharma &amp; Family" class="w-full rounded-2xl bg-white border border-gold-400/60 px-4 py-3 text-sm text-maroon-950 placeholder-maroon-900/40 focus:outline-none focus:ring-2 focus:ring-gold-400">
+              <input
+                id="guest-name"
+                name="fullName"
+                type="text"
+                required
+                placeholder="e.g., Aarav Sharma & Family"
+                class="w-full rounded-2xl bg-white border border-gold-400/60 px-4 py-3 text-sm text-maroon-950 placeholder-maroon-900/40 focus:outline-none focus:ring-2 focus:ring-gold-400"
+              />
             </div>
 
             <div>
               <label for="guest-phone" class="block text-xs font-semibold uppercase tracking-wider text-maroon-900 mb-2">
                 Phone / WhatsApp Number <span class="text-maroon-600">*</span>
               </label>
-              <input id="guest-phone" name="phone" type="tel" required="" placeholder="+91 98765 43210" class="w-full rounded-2xl bg-white border border-gold-400/60 px-4 py-3 text-sm text-maroon-950 placeholder-maroon-900/40 focus:outline-none focus:ring-2 focus:ring-gold-400">
+              <input
+                id="guest-phone"
+                name="phone"
+                type="tel"
+                required
+                placeholder="+91 98765 43210"
+                class="w-full rounded-2xl bg-white border border-gold-400/60 px-4 py-3 text-sm text-maroon-950 placeholder-maroon-900/40 focus:outline-none focus:ring-2 focus:ring-gold-400"
+              />
             </div>
           </div>
 
-          <!-- Row 2: Attendance Status & Number of Guests -->
+          <!-- Row 2: Attending (Yes / No) & Number of Guests -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label class="block text-xs font-semibold uppercase tracking-wider text-maroon-900 mb-2">
-                Attendance Status <span class="text-maroon-600">*</span>
+                Attending <span class="text-maroon-600">*</span>
               </label>
               <div class="grid grid-cols-2 gap-3">
                 <label class="cursor-pointer">
-                  <input type="radio" name="attendance" value="Joyfully Accepts" checked="" class="peer sr-only">
+                  <input type="radio" name="attendance" value="Yes" checked class="peer sr-only" />
                   <div class="rounded-2xl border border-gold-400/60 bg-white px-3 py-3 text-center text-xs sm:text-sm font-medium text-maroon-900 peer-checked:bg-maroon-900 peer-checked:text-gold-200 peer-checked:border-maroon-900 transition">
-                    Joyfully Accepts
+                    Yes, Attending
                   </div>
                 </label>
                 <label class="cursor-pointer">
-                  <input type="radio" name="attendance" value="Regretfully Declines" class="peer sr-only">
+                  <input type="radio" name="attendance" value="No" class="peer sr-only" />
                   <div class="rounded-2xl border border-gold-400/60 bg-white px-3 py-3 text-center text-xs sm:text-sm font-medium text-maroon-900 peer-checked:bg-maroon-900 peer-checked:text-gold-200 peer-checked:border-maroon-900 transition">
-                    Regretfully Declines
+                    No, Unable to Attend
                   </div>
                 </label>
               </div>
@@ -1785,9 +803,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <label for="guest-count" class="block text-xs font-semibold uppercase tracking-wider text-maroon-900 mb-2">
                 Number of Guests
               </label>
-              <select id="guest-count" name="guestCount" class="w-full rounded-2xl bg-white border border-gold-400/60 px-4 py-3 text-sm text-maroon-950 focus:outline-none focus:ring-2 focus:ring-gold-400">
+              <select
+                id="guest-count"
+                name="guestCount"
+                class="w-full rounded-2xl bg-white border border-gold-400/60 px-4 py-3 text-sm text-maroon-950 focus:outline-none focus:ring-2 focus:ring-gold-400"
+              >
                 <option value="1">1 Guest</option>
-                <option value="2" selected="">2 Guests</option>
+                <option value="2" selected>2 Guests</option>
                 <option value="3">3 Guests</option>
                 <option value="4">4 Guests</option>
                 <option value="5">5 Guests</option>
@@ -1796,9 +818,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
           </div>
 
-          <!-- Conditional Attending Details Container -->
-          <div id="attending-extra-fields" class="space-y-6 pt-2 border-t border-gold-400/30">
-            <!-- Travel & Arrival Details Box -->
+          <!-- Travel & Arrival Details (Two-Column) -->
+          <div id="attending-extra-fields" class="space-y-4 pt-4 border-t border-gold-400/30">
             <div class="rounded-2xl bg-ivory-100 border border-gold-400/50 p-4 sm:p-5 space-y-4 overflow-hidden">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h4 class="font-serif text-xl font-bold text-maroon-950">Travel &amp; Arrival Details</h4>
@@ -1806,12 +827,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
-                <!-- Mode of Travel -->
                 <div class="min-w-0">
                   <label for="travel-mode" class="block text-xs font-semibold uppercase tracking-wider text-maroon-900 mb-1.5">
                     Mode of Travel
                   </label>
-                  <select id="travel-mode" name="travelMode" class="w-full max-w-full rounded-xl bg-white border border-gold-400/60 px-3.5 py-2.5 text-sm text-maroon-950 focus:outline-none focus:ring-2 focus:ring-gold-400">
+                  <select
+                    id="travel-mode"
+                    name="travelMode"
+                    class="w-full max-w-full rounded-xl bg-white border border-gold-400/60 px-3.5 py-2.5 text-sm text-maroon-950 focus:outline-none focus:ring-2 focus:ring-gold-400"
+                  >
                     <option value="Flight to Gwalior (GWL)">Flight to Gwalior (GWL)</option>
                     <option value="Train to Jhansi (VGLJ)">Train to Jhansi (VGLJ)</option>
                     <option value="Personal Car / Road Trip">Personal Car / Road Trip</option>
@@ -1819,12 +843,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   </select>
                 </div>
 
-                <!-- Arrival Date & Time -->
                 <div class="min-w-0">
                   <label for="arrival-datetime" class="block text-xs font-semibold uppercase tracking-wider text-maroon-900 mb-1.5">
                     Arrival Date &amp; Time
                   </label>
-                  <input id="arrival-datetime" name="arrivalDateTime" type="datetime-local" value="2027-01-30T08:30" class="block w-full max-w-full min-w-0 appearance-none rounded-xl bg-white border border-gold-400/60 px-3 py-2.5 text-xs sm:text-sm text-maroon-950 focus:outline-none focus:ring-2 focus:ring-gold-400">
+                  <input
+                    id="arrival-datetime"
+                    name="arrivalDateTime"
+                    type="datetime-local"
+                    value="2027-01-30T08:30"
+                    class="block w-full max-w-full min-w-0 appearance-none rounded-xl bg-white border border-gold-400/60 px-3 py-2.5 text-xs sm:text-sm text-maroon-950 focus:outline-none focus:ring-2 focus:ring-gold-400"
+                  />
                 </div>
               </div>
             </div>
@@ -1835,17 +864,21 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
           <!-- Submit Button -->
           <div class="pt-2">
-            <button id="rsvp-submit-btn" type="submit" class="w-full py-4 px-6 rounded-full bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-950 text-gold-200 font-semibold text-base tracking-wide border border-gold-400/60 shadow-auspicious hover:from-maroon-800 hover:to-maroon-900 transition flex items-center justify-center gap-2">
+            <button
+              id="rsvp-submit-btn"
+              type="submit"
+              class="w-full py-4 px-6 rounded-full bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-950 text-gold-200 font-semibold text-base tracking-wide border border-gold-400/60 shadow-auspicious hover:from-maroon-800 hover:to-maroon-900 transition flex items-center justify-center gap-2"
+            >
               <span>Confirm RSVP</span>
-              <span class="text-gold-400">✦</span>
+              <span class="text-gold-400">&#10022;</span>
             </button>
           </div>
         </form>
 
-        <!-- Instant Confirmation State (Hidden until submitted) -->
+        <!-- Instant Confirmation State -->
         <div id="rsvp-confirmation-card" class="hidden text-center py-6 space-y-5">
           <div class="w-16 h-16 rounded-full bg-maroon-900 border-2 border-gold-400 text-gold-300 flex items-center justify-center mx-auto text-2xl shadow-gold">
-            ✓
+            &#10003;
           </div>
           <h3 class="font-display text-2xl sm:text-3xl text-maroon-950 font-bold">
             Thank You, <span id="conf-guest-name" class="text-maroon-700">Guest</span>!
@@ -1854,19 +887,20 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             Your RSVP and blessings have been recorded. We look forward to celebrating together!
           </p>
 
-          <!-- Summary Card -->
-          <div id="conf-summary-box" class="max-w-lg mx-auto rounded-2xl bg-white border border-gold-400/60 p-5 text-left text-sm space-y-2 text-maroon-950 shadow-sm">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="conf-summary-box" class="max-w-lg mx-auto rounded-2xl bg-white border border-gold-400/60 p-5 text-left text-sm space-y-2 text-maroon-950 shadow-sm"></div>
 
           <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
-            <button id="rsvp-edit-again-btn" type="button" class="px-6 py-2.5 rounded-full border border-maroon-900 text-maroon-900 text-xs font-semibold uppercase tracking-wider hover:bg-maroon-900 hover:text-gold-200 transition">
+            <button
+              id="rsvp-edit-again-btn"
+              type="button"
+              class="px-6 py-2.5 rounded-full border border-maroon-900 text-maroon-900 text-xs font-semibold uppercase tracking-wider hover:bg-maroon-900 hover:text-gold-200 transition"
+            >
               Submit Another Response
             </button>
           </div>
         </div>
 
-        <!-- Local Guestbook / Saved RSVPs Summary Drawer (For Testing & Host Preview) -->
+        <!-- Local Saved RSVPs Summary & CSV Export -->
         <div id="local-rsvp-log-wrapper" class="hidden mt-8 pt-6 border-t border-gold-400/40">
           <div class="flex items-center justify-between mb-3">
             <p class="text-xs font-semibold uppercase tracking-wider text-maroon-800">
@@ -1882,37 +916,30 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
   </section>
 
-  <!-- 5. AUSPICIOUS FOOTER & DEPLOYMENT HELPER -->
+  <!-- 6. FOOTER -->
   <footer class="bg-maroon-950 text-ivory-200 border-t border-gold-400/30 pt-16 pb-12 px-4 sm:px-6 text-center">
     <div class="max-w-3xl mx-auto">
-      <!-- Official N & S Crest in Footer -->
-      <div class="w-24 h-24 mx-auto bg-transparent flex items-center justify-center mb-5 overflow-hidden">
-        <img src="image_54382e.jpg" alt="Nikhil &amp; Supriya Official Logo" class="official-logo-img w-full h-full object-contain drop-shadow-[0_0_18px_rgba(212,175,55,0.3)]">
+      <div class="mb-5">
+        <img
+          src="Transparent%20logo.png"
+          alt="Nikhil & Supriya Monogram"
+          class="h-20 w-auto mx-auto object-contain"
+        />
       </div>
 
       <h2 class="font-display text-2xl sm:text-3xl gold-gradient-text font-bold">
         Nikhil &amp; Supriya
       </h2>
       <p class="font-serif italic text-lg text-ivory-200/90 mt-1">
-        With the blessings of our elders • 30 &amp; 31 January 2027
+        With the blessings of our elders &bull; 30 &amp; 31 January 2027
       </p>
 
-      <!-- Wedding Hashtag -->
       <div class="mt-5 inline-block px-5 py-2 rounded-full border border-gold-400/40 bg-maroon-900/70">
         <span class="font-serif text-lg tracking-wider text-gold-300 font-semibold">#NikhilWedsSupriya</span>
       </div>
 
-      <!-- Clean Single-File Export / Domain Connection Helper -->
-      <div class="mt-10 pt-8 border-t border-gold-400/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory-300/80">
-        <p>
-          Ready for custom domain <span class="text-gold-300 font-medium">nikhilandsupriya.online</span>
-        </p>
-        <button id="download-html-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold-400/50 text-gold-200 hover:bg-gold-400/15 transition font-medium">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-          </svg>
-          <span>Download Standalone index.html</span>
-        </button>
+      <div class="mt-10 pt-8 border-t border-gold-400/20 text-xs text-ivory-300/80">
+        <p>nikhilandsupriya.online &bull; Orchha River Stone Resort, Orchha</p>
       </div>
     </div>
   </footer>
@@ -1920,43 +947,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <!-- INTERACTIVE JAVASCRIPT -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // 0. Live Logo File Previewer (lets you load your exact image_54382e.jpg in preview)
-      const logoFilePicker = document.getElementById('logo-file-picker');
-      const officialLogoImgs = document.querySelectorAll('.official-logo-img');
-
-      if (logoFilePicker) {
-        logoFilePicker.addEventListener('change', (event) => {
-          const file = event.target.files && event.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            officialLogoImgs.forEach((img) => {
-              img.src = e.target.result;
-            });
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      // 0.5 Custom Couple Anime File Previewer
-      const coupleAnimePicker = document.getElementById('couple-anime-picker');
-      const coupleAnimeImg = document.getElementById('couple-anime-img');
-      const coupleAnimeSvg = document.getElementById('couple-anime-svg');
-
-      if (coupleAnimePicker && coupleAnimeImg && coupleAnimeSvg) {
-        coupleAnimePicker.addEventListener('change', (event) => {
-          const file = event.target.files && event.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            coupleAnimeImg.src = e.target.result;
-            coupleAnimeImg.classList.remove('hidden');
-            coupleAnimeSvg.classList.add('hidden');
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
       // 1. Mobile Navigation Toggle
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
@@ -1972,7 +962,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         });
       });
 
-      // 2. Live Countdown Timer to January 30, 2027 (09:00 AM IST)
+      // 2. Live Countdown Timer to 30 January 2027 (09:00 AM IST)
       const weddingTarget = new Date('2027-01-30T09:00:00+05:30').getTime();
       const elDays = document.getElementById('cd-days');
       const elHours = document.getElementById('cd-hours');
@@ -1980,9 +970,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const elSeconds = document.getElementById('cd-seconds');
 
       function updateCountdown() {
-        const now = Date.now();
-        const diff = weddingTarget - now;
-
+        const diff = weddingTarget - Date.now();
         if (diff <= 0) {
           elDays.textContent = '00';
           elHours.textContent = '00';
@@ -1990,16 +978,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           elSeconds.textContent = '00';
           return;
         }
-
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / (1000 * 60)) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
-
-        elDays.textContent = String(days).padStart(2, '0');
-        elHours.textContent = String(hours).padStart(2, '0');
-        elMinutes.textContent = String(minutes).padStart(2, '0');
-        elSeconds.textContent = String(seconds).padStart(2, '0');
+        elDays.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+        elHours.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+        elMinutes.textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+        elSeconds.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
       }
 
       updateCountdown();
@@ -2041,11 +1023,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         });
       });
 
-      // 4. Direct RSVP Google Sheet Web App Configuration
-      // Paste your deployed Google Apps Script Web App URL below to automatically append each Direct RSVP row into your Google Sheet:
-      const GOOGLE_SHEET_WEB_APP_URL = '';
+      // 4. Direct RSVP Google Sheet Web App URL
+      // Paste your deployed Google Apps Script Web App URL below to sync submissions to Google Sheets:
+      const GOOGLE_SHEET_WEB_APP_URL = "";
 
-      // 5. Interactive Direct RSVP Form Handling & Local Storage Summary
+      // 5. Direct RSVP Form Handling + localStorage Fallback
       const rsvpForm = document.getElementById('wedding-rsvp-form');
       const attendingExtraFields = document.getElementById('attending-extra-fields');
       const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
@@ -2053,10 +1035,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const confirmationCard = document.getElementById('rsvp-confirmation-card');
       const editAgainBtn = document.getElementById('rsvp-edit-again-btn');
 
-      // Show/Hide travel & events if Regretfully Declines is selected
       attendanceRadios.forEach((radio) => {
         radio.addEventListener('change', (e) => {
-          if (e.target.value === 'Regretfully Declines') {
+          if (e.target.value === 'No') {
             attendingExtraFields.classList.add('hidden');
           } else {
             attendingExtraFields.classList.remove('hidden');
@@ -2093,8 +1074,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <span class="font-bold text-maroon-950">${item.name}</span>
                 <span class="text-maroon-700"> (${item.phone})</span>
                 <p class="text-maroon-800/85 mt-0.5">
-                  ${item.attending} &bull; ${item.guests} Guest(s) ${
-              item.attending === 'Joyfully Accepts'
+                  Attending: ${item.attending} &bull; ${item.guests} Guest(s) ${
+              item.attending === 'Yes'
                 ? `&bull; ${item.travelMode}${item.arrivalTime && item.arrivalTime !== 'N/A' ? ` &bull; ${item.arrivalTime.replace('T', ' ')}` : ''}`
                 : ''
             }
@@ -2130,19 +1111,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           name,
           phone,
           attending,
-          guests: attending === 'Joyfully Accepts' ? guests : '0',
-          travelMode: attending === 'Joyfully Accepts' ? travelMode : 'N/A',
-          arrivalTime: attending === 'Joyfully Accepts' ? (arrivalTime || '—') : 'N/A',
+          guests: attending === 'Yes' ? guests : '0',
+          travelMode: attending === 'Yes' ? travelMode : 'N/A',
+          arrivalTime: attending === 'Yes' ? (arrivalTime || '—') : 'N/A',
           submittedAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
         };
 
-        // Save locally
         const existing = getSavedRsvps();
         existing.unshift(entry);
         localStorage.setItem('ns_wedding_rsvps', JSON.stringify(existing));
         renderSavedRsvpList();
 
-        // Automatically send Direct RSVP submission to your Google Sheet when GOOGLE_SHEET_WEB_APP_URL is configured
         if (GOOGLE_SHEET_WEB_APP_URL) {
           try {
             await fetch(GOOGLE_SHEET_WEB_APP_URL, {
@@ -2156,20 +1135,19 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           }
         }
 
-        // Show Confirmation Card
         document.getElementById('conf-guest-name').textContent = name;
         document.getElementById('conf-status-msg').textContent =
-          attending === 'Joyfully Accepts'
+          attending === 'Yes'
             ? 'We feel truly blessed to welcome you to Nikhil & Supriya’s wedding on 30 & 31 January 2027!'
             : 'Thank you for sharing your warm wishes and blessings. You will be dearly missed!';
 
         document.getElementById('conf-summary-box').innerHTML = `
-          <div class="flex justify-between ${attending === 'Joyfully Accepts' ? 'border-b border-gold-400/25 pb-1.5' : ''}">
-            <span class="text-maroon-700 font-medium">Response:</span>
+          <div class="flex justify-between ${attending === 'Yes' ? 'border-b border-gold-400/25 pb-1.5' : ''}">
+            <span class="text-maroon-700 font-medium">Attending:</span>
             <span class="font-bold text-maroon-950">${entry.attending}</span>
           </div>
           ${
-            attending === 'Joyfully Accepts'
+            attending === 'Yes'
               ? `
           <div class="flex justify-between border-b border-gold-400/25 pb-1.5">
             <span class="text-maroon-700 font-medium">Guests:</span>
@@ -2198,29 +1176,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         rsvpForm.classList.remove('hidden');
       });
 
-      // Export Saved RSVPs as CSV for Google Sheets
+      // CSV Export for Google Sheets
       document.getElementById('export-csv-btn').addEventListener('click', () => {
         const list = getSavedRsvps();
         if (!list.length) return;
-        const headers = [
-          'Full Name',
-          'Phone',
-          'Attendance',
-          'Guests',
-          'Travel Mode',
-          'Arrival Date & Time',
-          'Submitted At',
-        ];
+        const headers = ['Full Name', 'Phone', 'Attending', 'Guests', 'Travel Mode', 'Arrival Date & Time', 'Submitted At'];
         const rows = list.map((r) =>
-          [
-            r.name,
-            r.phone,
-            r.attending,
-            r.guests,
-            r.travelMode,
-            r.arrivalTime,
-            r.submittedAt,
-          ]
+          [r.name, r.phone, r.attending, r.guests, r.travelMode, r.arrivalTime, r.submittedAt]
             .map((val) => `"${String(val).replace(/"/g, '""')}"`)
             .join(',')
         );
@@ -2232,21 +1194,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         link.click();
         document.body.removeChild(link);
       });
-
-      // 7. Standalone HTML Download Helper (Ready for Netlify / Vercel / GitHub Pages + nikhilandsupriya.online)
-      document.getElementById('download-html-btn').addEventListener('click', () => {
-        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      });
     });
   </script>
-
-</body></html>
+</body>
+</html>
