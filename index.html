@@ -224,6 +224,11 @@
         />
       </div>
 
+      <!-- Exact Invitation Line Placed Directly Below Logo & Above Couple Names -->
+      <p class="font-serif italic text-xl sm:text-2xl md:text-3xl text-ivory-200 max-w-2xl mx-auto leading-relaxed mb-5">
+        With the blessings of elders and the Almighty, we joyfully solicit your presence &amp; blessings on the wedding of
+      </p>
+
       <!-- Couple Names -->
       <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-wide gold-gradient-text leading-tight">
         Nikhil &amp; Supriya
@@ -235,11 +240,6 @@
         <span class="text-gold-400 text-lg">&#10022;</span>
         <span class="h-[1px] w-16 sm:w-28 bg-gradient-to-l from-transparent to-gold-400"></span>
       </div>
-
-      <!-- Warm, Auspicious Invitation Copy -->
-      <p class="font-serif italic text-xl sm:text-2xl md:text-3xl text-ivory-200 max-w-xl mx-auto leading-relaxed">
-        With the blessings of elders and the Almighty, we joyfully invite you to grace our auspicious union
-      </p>
 
       <!-- Wedding Dates Pill -->
       <div class="mt-7 inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-5 px-7 py-3.5 rounded-2xl border border-gold-400/50 bg-maroon-900/75 backdrop-blur-sm shadow-gold">
@@ -306,7 +306,7 @@
           &ldquo;Guided by the wisdom of our parents, the warmth of our elders, and divine grace, we step forward hand in hand into a lifetime of devotion, laughter, and shared dreams.&rdquo;
         </p>
         <p class="text-sm sm:text-base text-maroon-800/90 leading-relaxed max-w-xl mx-auto">
-          As we exchange garlands in Orchha, your presence and heartfelt blessings will be the greatest gift of all.
+          As we exchange garlands in the sacred land of Shri Ram Raja, your presence and heartfelt blessings will be the greatest gift of all.
         </p>
 
         <div class="pt-4 grid grid-cols-2 gap-4 max-w-md mx-auto">
@@ -1108,6 +1108,74 @@
         rsvpForm.classList.remove('hidden');
       });
     });
+  </script>
+
+  <!-- Background Wedding Song (Song.mp3) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="Song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button
+    id="musicToggleBtn"
+    type="button"
+    aria-label="Play or pause wedding song"
+    class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-gold-400/70 bg-ivory-50/95 text-maroon-900 text-xs sm:text-sm font-semibold shadow-gold backdrop-blur-md hover:bg-gold-100 hover:scale-[1.03] active:scale-[0.98] transition"
+  >
+    <span id="musicIcon" aria-hidden="true">🔇</span>
+    <span id="musicLabel">Play Music</span>
+  </button>
+
+  <script>
+    (function () {
+      const audio = document.getElementById('bgMusic');
+      const btn = document.getElementById('musicToggleBtn');
+      const icon = document.getElementById('musicIcon');
+      const label = document.getElementById('musicLabel');
+
+      function updateUI(isPlaying) {
+        icon.textContent = isPlaying ? '🎵' : '🔇';
+        label.textContent = isPlaying ? 'Pause Music' : 'Play Music';
+      }
+
+      function removeInteractionListeners() {
+        document.removeEventListener('click', tryPlay);
+        document.removeEventListener('touchstart', tryPlay);
+        document.removeEventListener('scroll', tryPlay);
+      }
+
+      function tryPlay() {
+        if (!audio) return;
+        audio
+          .play()
+          .then(() => {
+            updateUI(true);
+            removeInteractionListeners();
+          })
+          .catch(() => {
+            // Browser blocked autoplay; will start on first guest interaction
+            updateUI(false);
+          });
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (audio.paused) {
+          tryPlay();
+        } else {
+          audio.pause();
+          updateUI(false);
+          removeInteractionListeners();
+        }
+      });
+
+      // Attempt autoplay on window load
+      window.addEventListener('load', tryPlay);
+
+      // Fallback: start Song.mp3 on the guest's first click, touch, or scroll
+      document.addEventListener('click', tryPlay, { once: true });
+      document.addEventListener('touchstart', tryPlay, { once: true });
+      document.addEventListener('scroll', tryPlay, { once: true });
+    })();
   </script>
 </body>
 </html>
